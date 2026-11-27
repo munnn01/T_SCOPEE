@@ -1,0 +1,36 @@
+{
+  "dataset": "COCO 2017 val",
+  "num_images": 5000,
+  "codec": "clean",
+  "bpg_m_level": null,
+  "variant": "anchor",
+  "ckpt": null,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "q_values": [0],
+  "detectors": {
+    "fcos": "FCOS (ResNet50-FPN)",
+    "frcnn_v1": "Faster R-CNN (ResNet50-FPN v1)",
+    "frcnn_v2": "Faster R-CNN (ResNet50-FPN v2)",
+    "retinanet_v1": "RetinaNet (ResNet50-FPN v1)",
+    "retinanet_v2": "RetinaNet (ResNet50-FPN v2)"
+  },
+  "per_q": {
+    "0": {
+      "q_val": 0,
+      "severity": null,
+      "num_images": 5000,
+      "total_bits": 0,
+      "total_pixels": 1368653453,
+      "bpp": 0.0,
+      "mean_img_bpp": 0.0,
+      "wall_sec": 619.35,
+      "detectors": {
+        "fcos": {"mAP": 0.38819, "AP50": 0.57981, "AP75": 0.41677, "AP_small": 0.21795, "AP_medium": 0.42013, "AP_large": 0.50791},
+        "frcnn_v1": {"mAP": 0.36878, "AP50": 0.58501, "AP75": 0.39667, "AP_small": 0.21036, "AP_medium": 0.40379, "AP_large": 0.47704},
+        "frcnn_v2": {"mAP": 0.46865, "AP50": 0.67537, "AP75": 0.51267, "AP_small": 0.30627, "AP_medium": 0.5068, "AP_large": 0.60547},
+        "retinanet_v1": {"mAP": 0.35776, "AP50": 0.55522, "AP75": 0.37734, "AP_small": 0.19153, "AP_medium": 0.39957, "AP_large": 0.47648},
+        "retinanet_v2": {"mAP": 0.4163, "AP50": 0.6188, "AP75": 0.4397, "AP_small": 0.27086, "AP_medium": 0.45656, "AP_large": 0.53637}
+      }
+    }
+  }
+}

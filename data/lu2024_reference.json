@@ -1,0 +1,2735 @@
+{
+  "schema_version": "1.0",
+  "provenance_legend": {
+    "exact-from-table": "Transcribed verbatim from a numbered table in the PDF.",
+    "exact-from-text": "Transcribed verbatim from body text, abstract, or figure captions in the PDF.",
+    "vector-extracted-from-pdf-figure": "Mathematically inverted directly from embedded PDF vector drawing paths (Form XObject /Fm0 polylines and gridlines; calibration residual < 2.2e-4 in axis units, verified to 4 decimals against Table V).",
+    "computed-from-vector-extracted-figure": "Computed programmatically (VCEG-M33 cubic poly3 & PCHIP BD-Rate / BD-Metric) from vector-extracted-from-pdf-figure curves."
+  },
+  "metadata": {
+    "title": "Preprocessing Enhanced Image Compression for Machine Vision",
+    "authors": [
+      {
+        "name": "Guo Lu",
+        "ieee_status": "Member, IEEE",
+        "affiliation": "School of Electronics Information and Electrical Engineering, Shanghai Jiao Tong University, Shanghai 200240, China",
+        "email": "luguo2014@sjtu.edu.cn",
+        "corresponding": false
+      },
+      {
+        "name": "Xingtong Ge",
+        "ieee_status": "Student Member, IEEE",
+        "affiliation": "School of Computer Science, Beijing Institute of Technology, Beijing 100081, China (now with SenseTime Technology, Beijing 100080, China)",
+        "email": "gexingtong@sensetime.com",
+        "corresponding": false
+      },
+      {
+        "name": "Tianxiong Zhong",
+        "ieee_status": null,
+        "affiliation": "School of Computer Science, Beijing Institute of Technology, Beijing 100081, China",
+        "email": "inkosizhong@gmail.com",
+        "corresponding": false
+      },
+      {
+        "name": "Qiang Hu",
+        "ieee_status": null,
+        "affiliation": "School of Electronics Information and Electrical Engineering, Shanghai Jiao Tong University, Shanghai 200240, China",
+        "email": "qiang.hu@sjtu.edu.cn",
+        "corresponding": true
+      },
+      {
+        "name": "Jing Geng",
+        "ieee_status": null,
+        "affiliation": "School of Computer Science, Beijing Institute of Technology, Beijing 100081, China",
+        "email": "janegeng@bit.edu.cn",
+        "corresponding": true
+      }
+    ],
+    "venue": "IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)",
+    "volume": 34,
+    "number": 12,
+    "pages": "13556-13568",
+    "month": "December",
+    "year": 2024,
+    "doi": "10.1109/TCSVT.2024.3441049",
+    "dates": {
+      "received": "2023-12-26",
+      "revised": [
+        "2024-05-25",
+        "2024-07-14"
+      ],
+      "accepted": "2024-07-31",
+      "published_online": "2024-08-09",
+      "current_version": "2024-12-23"
+    },
+    "pdf_path": "D:\\STUDY\\LAB\\News\\Preprocessing_Enhanced_Image_Compression_for_Machine_Vision.pdf"
+  },
+  "method": {
+    "name": "Neural Preprocessing (NPP) Enhanced Image Compression for Machine Vision",
+    "summary": "A standard-compatible neural preprocessing module (NPP) placed before a traditional non-differentiable codec (default: BPG) that filters input image X into X_bar to preserve task-critical semantics while suppressing background/irrelevant information. End-to-end training uses a fine-tuned learned codec proxy network (Minnen et al. 2018) with straight-through data reassignment (Algorithm 1: exact BPG reconstruction & rate in forward pass, proxy gradients in backward pass). Quantization Adaptation Layers (QAL, 2-layer ReLU MLP mapping codec QP to channel-wise scaling vector s via f' = f * s) enable one NPP model to adapt across compression ratios.",
+    "architecture": {
+      "npp_branches": [
+        "Shallow branch: 1x1 conv layers (3 output channels) with Quantization Adaptation Layers for non-linear pixel-level transform",
+        "Deep semantic branch: U-Net style encoder-decoder with 3x3 convs, MaxPool downsampling (channels 32 -> 64 -> 128 -> 256), Deconv upsampling with Copy & Concat skip connections (128 -> 64 -> 32), and Quantization Adaptation Layers",
+        "Outputs of both branches are summed element-wise to produce filtered image X_bar"
+      ],
+      "quantization_adaptation_layer": "2-layer MLP with ReLU activations taking codec QP to produce channel-wise scale vector s; applied via f' = f * s",
+      "parameters_millions": {
+        "value": 9.42,
+        "source": "exact-from-text"
+      },
+      "inference_time_ms": {
+        "value": 4.23,
+        "input_resolution": "224x224",
+        "hardware": "1x NVIDIA RTX 3090",
+        "source": "exact-from-text"
+      }
+    },
+    "proxy_network": {
+      "architecture": "Minnen et al. (NeurIPS 2018) [14] joint autoregressive and hierarchical prior learned image compression model",
+      "training_dataset": "Flickr [59] (~800k random 256x256 crops)",
+      "loss": "L_p = R_p + lambda_p * d(X_hat, Y_hat)",
+      "bdbr_gap_vs_bpg_pct": {
+        "value": -1.4,
+        "source": "exact-from-text",
+        "note": "Section IV.D.8"
+      }
+    },
+    "training": {
+      "framework": "PyTorch [69] with CUDA",
+      "hardware": "1x NVIDIA RTX 3090 GPU",
+      "loss": "L = R_t + lambda * D_m + beta * mse(X, X_bar)",
+      "beta": {
+        "value": 0.5,
+        "source": "exact-from-text"
+      },
+      "default_training_qps": {
+        "values": [
+          28,
+          31,
+          34,
+          37,
+          41
+        ],
+        "source": "exact-from-text",
+        "note": "Sec IV.A.2; Table I and VI also include QP=44"
+      },
+      "default_training_lambdas": {
+        "values": [
+          0.5,
+          1,
+          2,
+          4,
+          8
+        ],
+        "source": "exact-from-text"
+      },
+      "downstream_weights": "Fixed (frozen) during NPP training, except in Fig. 6 fine-tuned downstream experiment",
+      "optimizer": "Adam [70]",
+      "lr_schedule": "Initial lr=1e-4, reduced to 1e-5 after 320k, 80k, and 60k steps in stages 1, 2, 3",
+      "stages": [
+        {
+          "stage": 1,
+          "description": "Fine-tune proxy networks to mimic BPG at each QP",
+          "steps": 400000,
+          "lr_drop_step": 320000
+        },
+        {
+          "stage": 2,
+          "description": "End-to-end optimize NPP without QAL at fixed QP (e.g., QP=34)",
+          "steps": 120000,
+          "lr_drop_step": 80000
+        },
+        {
+          "stage": 3,
+          "description": "Insert QAL and train NPP by randomly sampling QP values",
+          "steps": 100000,
+          "lr_drop_step": 60000
+        }
+      ],
+      "total_training_time": "about 5 days on 1x RTX 3090"
+    }
+  },
+  "tasks_and_datasets": [
+    {
+      "task": "proxy_training",
+      "dataset": "Flickr [59]",
+      "split": "~800k random 256x256 crops",
+      "metric": "R-D loss + BDBR gap vs BPG (-1.4%)",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "task": "object_detection",
+      "dataset": "COCO 2017 [60]",
+      "train_split": "COCO 2017 train",
+      "eval_split": "COCO 2017 val (5,000 images)",
+      "metric": "mAP (COCO AP@[0.50:0.95], 0-1 scale)",
+      "summary_metric": "BDBR (%) w.r.t. mAP",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "task": "image_classification",
+      "dataset": "ImageNet (ILSVRC 2012) [61]",
+      "train_split": "1.28M train images (1,000 classes)",
+      "eval_split": "50,000 val images (1,000 classes)",
+      "metric": "Top-1 Accuracy (%)",
+      "summary_metric": "BDBR (%) w.r.t. Top-1 Accuracy",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "task": "semantic_segmentation",
+      "dataset": "NOT SPECIFIED IN PAPER",
+      "train_split": "None (zero-shot inter-task transfer)",
+      "eval_split": "NOT SPECIFIED IN PAPER",
+      "metric": "mIOU (0-100 scale)",
+      "summary_metric": "BDBR (%) w.r.t. mIOU",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "task": "pose_estimation",
+      "dataset": "NOT SPECIFIED IN PAPER",
+      "train_split": "None (zero-shot inter-task transfer)",
+      "eval_split": "NOT SPECIFIED IN PAPER",
+      "metric": "AP (0-1 scale)",
+      "summary_metric": "BDBR (%) w.r.t. AP",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "task": "human_visual_system_perceptual",
+      "dataset": "Kodak [25] (24 images)",
+      "eval_split": "Full Kodak dataset",
+      "metrics": [
+        "PSNR (dB)",
+        "LPIPS [68]",
+        "MS-SSIM [72]",
+        "FSIM [73]"
+      ],
+      "summary_metric": "BDBR (%) vs BPG",
+      "bitrate_unit": "bpp"
+    }
+  ],
+  "backbones": [
+    {
+      "name": "FCOS",
+      "task": "object_detection",
+      "citation": "[1] Tian et al., ICCV 2019",
+      "exact_variant_in_paper": "Not specified (library & FPN backbone depth NOT stated)",
+      "role": "Primary detection training/eval backbone; fine-tuned (Fig 6a), ablation (Fig 7a), JPEG transfer (Fig 7b), Cls->Det transfer (Fig 7g)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.434,
+        "mAP": 0.412,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "Faster RCNN",
+      "task": "object_detection",
+      "citation": "[2] Ren et al., NeurIPS 2015",
+      "exact_variant_in_paper": "Not specified (library & FPN backbone depth NOT stated)",
+      "role": "Zero-shot cross-backbone transfer from FCOS-trained NPP (Fig 5a, Table II) & JPEG transfer (Fig 7b)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.4317,
+        "mAP": 0.388,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "RetinaNet",
+      "task": "object_detection",
+      "citation": "[3] Lin et al., ICCV 2017",
+      "exact_variant_in_paper": "Not specified (library & FPN backbone depth NOT stated)",
+      "role": "Zero-shot cross-backbone transfer from FCOS-trained NPP (Fig 5a, Table II)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.4317,
+        "mAP": 0.36,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "ResNet50",
+      "task": "image_classification",
+      "citation": "[5] He et al., CVPR 2016",
+      "exact_variant_in_paper": "ResNet50 (library/weights NOT stated)",
+      "role": "Primary classification training/eval backbone (Fig 5b, Table III); fine-tuned (Fig 6b); VVC transfer (Fig 7c); Det->Cls transfer (Fig 7d)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 1.0619,
+        "top1_pct": 72.53,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "Swin Transformer",
+      "task": "image_classification",
+      "citation": "[62] Liu et al., ICCV 2021",
+      "exact_variant_in_paper": "Not specified (Swin-T/S/B/L and library NOT stated)",
+      "role": "Zero-shot cross-backbone transfer from ResNet50-trained NPP (Fig 5b, Table III)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.9925,
+        "top1_pct": 77.55,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "Vision Transformer",
+      "task": "image_classification",
+      "citation": "[63] Dosovitskiy et al., ICLR 2021",
+      "exact_variant_in_paper": "Not specified (ViT-B/16 vs B/32 vs L/16 and library NOT stated)",
+      "role": "Zero-shot cross-backbone transfer from ResNet50-trained NPP (Fig 5b, Table III)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.8334,
+        "top1_pct": 78.15,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "ResNeSt50",
+      "task": "image_classification",
+      "citation": "[6] Zhang et al., CVPRW 2022",
+      "exact_variant_in_paper": "ResNeSt50 (library/weights NOT stated)",
+      "role": "Zero-shot cross-codec & cross-backbone transfer on VVC only (Fig 7c); also depicted in Fig 2",
+      "observed_high_bpp_vvc_metric": {
+        "bpp": 0.22,
+        "top1_pct": 61.73,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "DeepLabv3",
+      "task": "semantic_segmentation",
+      "citation": "[64] Chen et al., arXiv:1706.05587",
+      "exact_variant_in_paper": "Not specified (backbone & library NOT stated)",
+      "role": "Zero-shot inter-task transfer in Table IV, Sec IV.A.1, and Fig 7(h) (Cls->Seg)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.13,
+        "mIOU": 55.26,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "PSPNet",
+      "task": "semantic_segmentation",
+      "citation": "Not cited in references",
+      "exact_variant_in_paper": "Appears ONLY in Fig 7(e) legend ('Ours(Trans.)+PSPNet', 'Base+PSPNet') despite Table IV & Sec IV.A.1 saying DeepLabV3",
+      "role": "Zero-shot inter-task transfer Det->Seg plotted in Fig 7(e)",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.184,
+        "mIOU": 57.7,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "Deeppose",
+      "task": "pose_estimation",
+      "citation": "[65] Toshev & Szegedy, CVPR 2014",
+      "exact_variant_in_paper": "Not specified (backbone & library NOT stated)",
+      "role": "Zero-shot inter-task transfer Det->Pose (Fig 7f) and Cls->Pose (Fig 7i), Table IV",
+      "observed_high_bpp_bpg_metric": {
+        "bpp": 0.651,
+        "AP": 0.479,
+        "source": "vector-extracted-from-pdf-figure"
+      }
+    },
+    {
+      "name": "ResNeXt50 (NOT EVALUATED)",
+      "task": "image_classification",
+      "citation": "[7] Xie et al., CVPR 2017",
+      "exact_variant_in_paper": "Shown only in Fig 2 overview diagram and References [7]; NO experiments",
+      "role": "Not evaluated"
+    },
+    {
+      "name": "YOLOv3 (NOT EVALUATED)",
+      "task": "object_detection",
+      "citation": "[4] Redmon & Farhadi, 2018",
+      "exact_variant_in_paper": "Cited in Introduction [4] only; NO experiments",
+      "role": "Not evaluated"
+    }
+  ],
+  "codecs": [
+    {
+      "name": "BPG",
+      "type": "traditional (HEVC intra-based)",
+      "implementation": "Bellard BPG [11] (chroma subsampling, bit depth, x265/jctvc flag NOT specified)",
+      "qps_table_I_and_VI": [
+        44,
+        41,
+        37,
+        34,
+        31,
+        28
+      ],
+      "qps_sec_IV_A_2_training": [
+        28,
+        31,
+        34,
+        37,
+        41
+      ],
+      "qps_table_V_coco": [
+        41,
+        37,
+        34,
+        31
+      ],
+      "bitrate_unit": "bpp"
+    },
+    {
+      "name": "Minnen et al. (2018)",
+      "type": "learned image compression (baseline & proxy backbone)",
+      "implementation": "Minnen, Balle & Toderici, NeurIPS 2018 [14] (codebase/CompressAI version NOT specified)",
+      "lambda_p_table_I": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "bitrate_unit": "bpp"
+    },
+    {
+      "name": "JPEG",
+      "type": "traditional",
+      "implementation": "libjpeg-turbo [66] (chroma subsampling flag NOT specified)",
+      "quality_settings_table_VI": [
+        10,
+        20,
+        40,
+        65
+      ],
+      "note_on_plotted_points": "Table VI lists 4 quality levels (10,20,40,65); Fig 7(b) plots 6 points for FCOS and 5 for Faster RCNN",
+      "bitrate_unit": "bpp"
+    },
+    {
+      "name": "VVC",
+      "type": "traditional (Versatile Video Coding)",
+      "implementation": "VVenC [67] (preset/version/all-intra flags NOT specified)",
+      "qps_table_VI": [
+        43,
+        40,
+        37,
+        32,
+        28
+      ],
+      "note_on_plotted_points": "Table VI lists 5 QPs (43,40,37,32,28); Fig 7(c) plots 4 points for VVC baseline and 5 for Ours(Trans.)+VVC",
+      "bitrate_unit": "bpp"
+    }
+  ],
+  "tables": {
+    "Table_I": {
+      "page": 4,
+      "caption": "THE QP-lambda_p PAIRS USED IN OUR FRAMEWORK",
+      "source": "exact-from-table",
+      "rows": [
+        {
+          "QP": 44,
+          "lambda_p": 128
+        },
+        {
+          "QP": 41,
+          "lambda_p": 256
+        },
+        {
+          "QP": 37,
+          "lambda_p": 512
+        },
+        {
+          "QP": 34,
+          "lambda_p": 1024
+        },
+        {
+          "QP": 31,
+          "lambda_p": 2048
+        },
+        {
+          "QP": 28,
+          "lambda_p": 4096
+        }
+      ]
+    },
+    "Table_II": {
+      "page": 6,
+      "caption": "BDBR (%) RESULTS BETWEEN OUR APPROACH AND ANCHOR METHODS FOR DIFFERENT BACKBONE NETWORKS IN OBJECT DETECTION TASK",
+      "source": "exact-from-table",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val",
+      "metric": "BDBR (%) w.r.t. mAP",
+      "data": {
+        "BPG": {
+          "FCOS": -20.2,
+          "Faster RCNN": -18.2,
+          "RetinaNet": -17.3
+        },
+        "Minnen": {
+          "FCOS": -19.5,
+          "Faster RCNN": -20.5,
+          "RetinaNet": -19.0
+        }
+      }
+    },
+    "Table_III": {
+      "page": 6,
+      "caption": "BDBR (%) RESULTS BETWEEN OUR APPROACH AND ANCHOR METHODS FOR DIFFERENT BACKBONE NETWORKS IN IMAGE CLASSIFICATION TASK",
+      "source": "exact-from-table",
+      "task": "image_classification",
+      "dataset": "ImageNet val",
+      "metric": "BDBR (%) w.r.t. Top-1 Accuracy (%)",
+      "data": {
+        "BPG": {
+          "ResNet50": -22.5,
+          "Swin Transformer": -19.6,
+          "Vision Transformer": -16.2
+        },
+        "Minnen": {
+          "ResNet50": -21.2,
+          "Swin Transformer": -18.4,
+          "Vision Transformer": -18.6
+        }
+      }
+    },
+    "Table_IV": {
+      "page": 7,
+      "caption": "INTER-TASK TRANSFER BDBR(%) RESULTS OF THE PREPROCESSING MODEL",
+      "source": "exact-from-table",
+      "codec": "BPG",
+      "metric": "BDBR (%) vs BPG baseline on transfer task",
+      "data": {
+        "Detection(FCOS)": {
+          "Detection(FCOS)": null,
+          "Classification(ResNet50)": -21.7,
+          "Segmentation(DeepLabV3)": -12.3,
+          "Pose estimation(Deeppose)": -25.6
+        },
+        "Classification(ResNet50)": {
+          "Detection(FCOS)": -13.9,
+          "Classification(ResNet50)": null,
+          "Segmentation(DeepLabV3)": -12.6,
+          "Pose estimation(Deeppose)": -14.4
+        }
+      }
+    },
+    "Table_V": {
+      "page": 9,
+      "caption": "THE BITRATE RESULTS OF OUR METHOD AND BPG UNDER SAME QPS",
+      "source": "exact-from-table",
+      "dataset": "COCO",
+      "codec": "BPG",
+      "unit": "bpp",
+      "rows": [
+        {
+          "QP": 41,
+          "BPG_bpp": 0.1116,
+          "Ours_bpp": 0.0851,
+          "relative_change_pct": -23.75
+        },
+        {
+          "QP": 37,
+          "BPG_bpp": 0.1851,
+          "Ours_bpp": 0.1247,
+          "relative_change_pct": -32.63
+        },
+        {
+          "QP": 34,
+          "BPG_bpp": 0.2735,
+          "Ours_bpp": 0.176,
+          "relative_change_pct": -35.65
+        },
+        {
+          "QP": 31,
+          "BPG_bpp": 0.3859,
+          "Ours_bpp": 0.2494,
+          "relative_change_pct": -35.37
+        }
+      ]
+    },
+    "Table_VI": {
+      "page": 10,
+      "caption": "QUANTIZATION PARAMETER SETTINGS FOR DIFFERENT CODECS",
+      "source": "exact-from-table",
+      "note": "Matched by approximately equivalent PSNR on Kodak (e.g., BPG QP=44 ~ 27.63 dB, VVC QP=43 ~ 27.38 dB)",
+      "data": {
+        "BPG": [
+          44,
+          41,
+          37,
+          34,
+          31,
+          28
+        ],
+        "VVC": [
+          43,
+          40,
+          37,
+          32,
+          28,
+          null
+        ],
+        "JPEG": [
+          10,
+          20,
+          40,
+          65,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "text_reported_metrics": {
+    "source": "exact-from-text",
+    "abstract_and_intro": {
+      "summary_bitrate_saving_pct": "about 20%"
+    },
+    "sec_IV_B_1_detection_fcos": {
+      "vs_BPG_saving_pct": 20.3,
+      "vs_Minnen_saving_pct": 19.5
+    },
+    "sec_IV_B_2_classification_resnet50": {
+      "vs_BPG_saving_pct": 22.5
+    },
+    "sec_IV_C_1_cross_backbone_detection": {
+      "Faster_RCNN_vs_BPG_saving_pct": 19.5,
+      "RetinaNet_vs_BPG_saving_pct": 18.8
+    },
+    "sec_IV_C_2_inter_task_det_to_pose": {
+      "vs_BPG_saving_pct": 24.6
+    },
+    "sec_IV_C_3_cross_codec_jpeg": {
+      "FCOS_vs_JPEG_saving_pct": ">8.5%",
+      "Faster_RCNN_vs_JPEG_saving_pct": ">10.0%"
+    },
+    "sec_IV_C_3_cross_codec_vvc": {
+      "ResNet50_vs_VVC_saving_pct": ">15.6%",
+      "ResNeSt50_vs_VVC_saving_pct": ">12.9%"
+    },
+    "sec_IV_D_2_ablation_end_to_end": {
+      "NPP_plus_Minnen_vs_BPG_saving_pct": 14.6,
+      "Ours_vs_BPG_saving_pct": 20.3
+    },
+    "sec_IV_D_5_finetuned_downstream": {
+      "Ours_plus_Finetuned_FCOS_vs_Finetuned_FCOS_saving_pct": 17.31,
+      "Ours_plus_Finetuned_ResNet50_vs_Finetuned_ResNet50_saving_pct": 21.27
+    },
+    "sec_IV_D_6_kodak_psnr_matching": {
+      "BPG_QP44_PSNR_dB": 27.63,
+      "VVC_QP43_PSNR_dB": 27.38
+    },
+    "sec_IV_D_7_human_visual_system_vs_bpg": {
+      "PSNR": "drops (exact BDBR not reported)",
+      "LPIPS_bdbr_pct": 8.5,
+      "MS_SSIM_bdbr_pct": 8.8,
+      "FSIM_bdbr_pct": 7.3
+    },
+    "sec_IV_D_8_proxy_accuracy": {
+      "proxy_vs_BPG_bdbr_gap_pct": -1.4
+    },
+    "sec_IV_D_11_complexity": {
+      "params_M": 9.42,
+      "inference_ms_224x224_RTX3090": 4.23
+    }
+  },
+  "rd_figures": {
+    "Fig. 5(a)": {
+      "page": 6,
+      "title": "Object Detection (COCO 2017 val) - Main RD Curves",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val (5,000 images)",
+      "codecs": [
+        "BPG",
+        "Minnen2018"
+      ],
+      "backbones": [
+        "FCOS",
+        "Faster RCNN",
+        "RetinaNet"
+      ],
+      "npp_training_mode": "NPP trained on COCO+BPG+FCOS; applied directly to FCOS, and zero-shot transferred to Faster RCNN and RetinaNet",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45
+        ]
+      },
+      "y_axis": {
+        "label": "mAP",
+        "ticks": [
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 4.15e-07,
+        "y": 2.09e-07
+      },
+      "curves": {
+        "BPG+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 6,
+          "points": [
+            {
+              "bpp": 0.076,
+              "metric": 0.294
+            },
+            {
+              "bpp": 0.112,
+              "metric": 0.338
+            },
+            {
+              "bpp": 0.186,
+              "metric": 0.38
+            },
+            {
+              "bpp": 0.275,
+              "metric": 0.4
+            },
+            {
+              "bpp": 0.3858,
+              "metric": 0.409
+            },
+            {
+              "bpp": 0.434,
+              "metric": 0.412
+            }
+          ]
+        },
+        "Minnen+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.0845,
+              "metric": 0.319
+            },
+            {
+              "bpp": 0.1299,
+              "metric": 0.352
+            },
+            {
+              "bpp": 0.1892,
+              "metric": 0.38
+            },
+            {
+              "bpp": 0.2685,
+              "metric": 0.395
+            },
+            {
+              "bpp": 0.3999,
+              "metric": 0.408
+            }
+          ]
+        },
+        "Ours+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 8,
+          "points": [
+            {
+              "bpp": 0.073,
+              "metric": 0.314
+            },
+            {
+              "bpp": 0.097,
+              "metric": 0.346
+            },
+            {
+              "bpp": 0.117,
+              "metric": 0.361
+            },
+            {
+              "bpp": 0.15,
+              "metric": 0.381
+            },
+            {
+              "bpp": 0.172,
+              "metric": 0.388
+            },
+            {
+              "bpp": 0.258,
+              "metric": 0.403
+            },
+            {
+              "bpp": 0.334,
+              "metric": 0.41
+            },
+            {
+              "bpp": 0.368,
+              "metric": 0.412
+            }
+          ]
+        },
+        "Minnen+Faster RCNN": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.0845,
+              "metric": 0.3
+            },
+            {
+              "bpp": 0.1299,
+              "metric": 0.327
+            },
+            {
+              "bpp": 0.1892,
+              "metric": 0.355
+            },
+            {
+              "bpp": 0.2685,
+              "metric": 0.369
+            },
+            {
+              "bpp": 0.3999,
+              "metric": 0.383
+            }
+          ]
+        },
+        "BPG+Faster RCNN": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.112,
+              "metric": 0.314
+            },
+            {
+              "bpp": 0.1858,
+              "metric": 0.356
+            },
+            {
+              "bpp": 0.275,
+              "metric": 0.372
+            },
+            {
+              "bpp": 0.3858,
+              "metric": 0.385
+            },
+            {
+              "bpp": 0.4317,
+              "metric": 0.388
+            }
+          ]
+        },
+        "Ours+Faster RCNN": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.0851,
+              "metric": 0.304
+            },
+            {
+              "bpp": 0.1247,
+              "metric": 0.341
+            },
+            {
+              "bpp": 0.176,
+              "metric": 0.365
+            },
+            {
+              "bpp": 0.2494,
+              "metric": 0.377
+            },
+            {
+              "bpp": 0.3683,
+              "metric": 0.387
+            }
+          ]
+        },
+        "BPG+RetinaNet": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.1116,
+              "metric": 0.291
+            },
+            {
+              "bpp": 0.1851,
+              "metric": 0.328
+            },
+            {
+              "bpp": 0.2735,
+              "metric": 0.346
+            },
+            {
+              "bpp": 0.3859,
+              "metric": 0.358
+            },
+            {
+              "bpp": 0.4317,
+              "metric": 0.36
+            }
+          ]
+        },
+        "Ours+RetinaNet": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.0851,
+              "metric": 0.277
+            },
+            {
+              "bpp": 0.1247,
+              "metric": 0.312
+            },
+            {
+              "bpp": 0.176,
+              "metric": 0.335
+            },
+            {
+              "bpp": 0.2494,
+              "metric": 0.349
+            },
+            {
+              "bpp": 0.3683,
+              "metric": 0.359
+            }
+          ]
+        },
+        "Minnen+RetinaNet": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.0845,
+              "metric": 0.269
+            },
+            {
+              "bpp": 0.1299,
+              "metric": 0.299
+            },
+            {
+              "bpp": 0.1892,
+              "metric": 0.326
+            },
+            {
+              "bpp": 0.2685,
+              "metric": 0.34
+            },
+            {
+              "bpp": 0.3999,
+              "metric": 0.356
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+FCOS",
+          "test_curve": "Ours+FCOS",
+          "paper_reported_bdbr_pct": -20.2,
+          "paper_reported_note": "Table II (-20.2%); Sec IV.B.1 text (20.3% saving)",
+          "computed_bd_rate_poly3_pct": -18.13,
+          "computed_bd_rate_pchip_pct": -18.83,
+          "computed_bd_metric_pchip": 0.0137,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+Faster RCNN",
+          "test_curve": "Ours+Faster RCNN",
+          "paper_reported_bdbr_pct": -18.2,
+          "paper_reported_note": "Table II (-18.2%); Sec IV.C.1 text (19.5% saving)",
+          "computed_bd_rate_poly3_pct": -15.29,
+          "computed_bd_rate_pchip_pct": -17.05,
+          "computed_bd_metric_pchip": 0.0106,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+RetinaNet",
+          "test_curve": "Ours+RetinaNet",
+          "paper_reported_bdbr_pct": -17.3,
+          "paper_reported_note": "Table II (-17.3%); Sec IV.C.1 text (18.8% saving)",
+          "computed_bd_rate_poly3_pct": -14.53,
+          "computed_bd_rate_pchip_pct": -14.01,
+          "computed_bd_metric_pchip": 0.0081,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+FCOS",
+          "test_curve": "Ours+FCOS",
+          "paper_reported_bdbr_pct": -19.5,
+          "paper_reported_note": "Table II (-19.5%); Sec IV.B.1 text (19.5% saving)",
+          "computed_bd_rate_poly3_pct": -19.49,
+          "computed_bd_rate_pchip_pct": -19.83,
+          "computed_bd_metric_pchip": 0.013,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+Faster RCNN",
+          "test_curve": "Ours+Faster RCNN",
+          "paper_reported_bdbr_pct": -20.5,
+          "paper_reported_note": "Table II (-20.5%)",
+          "computed_bd_rate_poly3_pct": -18.91,
+          "computed_bd_rate_pchip_pct": -19.97,
+          "computed_bd_metric_pchip": 0.0122,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+RetinaNet",
+          "test_curve": "Ours+RetinaNet",
+          "paper_reported_bdbr_pct": -19.0,
+          "paper_reported_note": "Table II (-19.0%)",
+          "computed_bd_rate_poly3_pct": -19.02,
+          "computed_bd_rate_pchip_pct": -20.05,
+          "computed_bd_metric_pchip": 0.0124,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 5(b)": {
+      "page": 6,
+      "title": "Image Classification (ImageNet val) - Main RD Curves",
+      "task": "image_classification",
+      "dataset": "ImageNet (ILSVRC 2012) val (50,000 images, 1,000 classes)",
+      "codecs": [
+        "BPG",
+        "Minnen2018"
+      ],
+      "backbones": [
+        "ResNet50",
+        "Swin Transformer",
+        "Vision Transformer"
+      ],
+      "npp_training_mode": "NPP trained on ImageNet+BPG+ResNet50; applied directly to ResNet50, and zero-shot transferred to Swin Transformer and Vision Transformer",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      },
+      "y_axis": {
+        "label": "Top1 Accuracy, %",
+        "ticks": [
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 1.63e-07,
+        "y": 8.02e-05
+      },
+      "curves": {
+        "Minnen+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.2183,
+              "metric": 51.7
+            },
+            {
+              "bpp": 0.361,
+              "metric": 60.42
+            },
+            {
+              "bpp": 0.664,
+              "metric": 67.94
+            },
+            {
+              "bpp": 0.9722,
+              "metric": 72.14
+            }
+          ]
+        },
+        "BPG+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.1906,
+              "metric": 49.18
+            },
+            {
+              "bpp": 0.3204,
+              "metric": 57.07
+            },
+            {
+              "bpp": 0.5275,
+              "metric": 66.09
+            },
+            {
+              "bpp": 0.7722,
+              "metric": 70.08
+            },
+            {
+              "bpp": 1.0619,
+              "metric": 72.53
+            }
+          ]
+        },
+        "Ours+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.1885,
+              "metric": 52.59
+            },
+            {
+              "bpp": 0.2747,
+              "metric": 60.13
+            },
+            {
+              "bpp": 0.4242,
+              "metric": 66.04
+            },
+            {
+              "bpp": 0.7444,
+              "metric": 71.3
+            },
+            {
+              "bpp": 1.1102,
+              "metric": 73.93
+            }
+          ]
+        },
+        "Minnen+Vision Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.2083,
+              "metric": 60.7
+            },
+            {
+              "bpp": 0.348,
+              "metric": 70.82
+            },
+            {
+              "bpp": 0.564,
+              "metric": 75.94
+            },
+            {
+              "bpp": 0.8522,
+              "metric": 78.14
+            }
+          ]
+        },
+        "BPG+Vision Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.1625,
+              "metric": 59.5
+            },
+            {
+              "bpp": 0.4072,
+              "metric": 73.14
+            },
+            {
+              "bpp": 0.5978,
+              "metric": 76.42
+            },
+            {
+              "bpp": 0.8334,
+              "metric": 78.15
+            }
+          ]
+        },
+        "Ours+Vision Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.1744,
+              "metric": 62.84
+            },
+            {
+              "bpp": 0.246,
+              "metric": 68.67
+            },
+            {
+              "bpp": 0.359,
+              "metric": 72.96
+            },
+            {
+              "bpp": 0.6058,
+              "metric": 76.88
+            },
+            {
+              "bpp": 0.9124,
+              "metric": 78.97
+            }
+          ]
+        },
+        "BPG+Swin Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.186,
+              "metric": 58.82
+            },
+            {
+              "bpp": 0.492,
+              "metric": 72.14
+            },
+            {
+              "bpp": 0.7195,
+              "metric": 75.47
+            },
+            {
+              "bpp": 0.9925,
+              "metric": 77.55
+            }
+          ]
+        },
+        "Ours+Swin Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.1897,
+              "metric": 61.78
+            },
+            {
+              "bpp": 0.273,
+              "metric": 67.29
+            },
+            {
+              "bpp": 0.4114,
+              "metric": 72.16
+            },
+            {
+              "bpp": 0.7125,
+              "metric": 75.89
+            },
+            {
+              "bpp": 1.0244,
+              "metric": 77.93
+            }
+          ]
+        },
+        "Minnen+Swin Transformer": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.2083,
+              "metric": 58.82
+            },
+            {
+              "bpp": 0.428,
+              "metric": 70.24
+            },
+            {
+              "bpp": 0.664,
+              "metric": 74.57
+            },
+            {
+              "bpp": 0.9722,
+              "metric": 77.35
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+ResNet50",
+          "test_curve": "Ours+ResNet50",
+          "paper_reported_bdbr_pct": -22.5,
+          "paper_reported_note": "Table III (-22.5%); Sec IV.B.2 text (~22.5% saving)",
+          "computed_bd_rate_poly3_pct": -22.54,
+          "computed_bd_rate_pchip_pct": -22.79,
+          "computed_bd_metric_pchip": 3.293,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+Swin Transformer",
+          "test_curve": "Ours+Swin Transformer",
+          "paper_reported_bdbr_pct": -19.6,
+          "paper_reported_note": "Table III (-19.6%)",
+          "computed_bd_rate_poly3_pct": -16.66,
+          "computed_bd_rate_pchip_pct": -13.05,
+          "computed_bd_metric_pchip": 1.5657,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+Vision Transformer",
+          "test_curve": "Ours+Vision Transformer",
+          "paper_reported_bdbr_pct": -16.2,
+          "paper_reported_note": "Table III (-16.2%)",
+          "computed_bd_rate_poly3_pct": -19.28,
+          "computed_bd_rate_pchip_pct": -9.05,
+          "computed_bd_metric_pchip": 1.1613,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+ResNet50",
+          "test_curve": "Ours+ResNet50",
+          "paper_reported_bdbr_pct": -21.2,
+          "paper_reported_note": "Table III (-21.2%)",
+          "computed_bd_rate_poly3_pct": -21.22,
+          "computed_bd_rate_pchip_pct": -21.59,
+          "computed_bd_metric_pchip": 3.0885,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+Swin Transformer",
+          "test_curve": "Ours+Swin Transformer",
+          "paper_reported_bdbr_pct": -18.4,
+          "paper_reported_note": "Table III (-18.4%)",
+          "computed_bd_rate_poly3_pct": -18.42,
+          "computed_bd_rate_pchip_pct": -17.58,
+          "computed_bd_metric_pchip": 2.1286,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "Minnen+Vision Transformer",
+          "test_curve": "Ours+Vision Transformer",
+          "paper_reported_bdbr_pct": -18.6,
+          "paper_reported_note": "Table III (-18.6%)",
+          "computed_bd_rate_poly3_pct": -18.62,
+          "computed_bd_rate_pchip_pct": -15.32,
+          "computed_bd_metric_pchip": 1.7492,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 6(a)": {
+      "page": 7,
+      "title": "Fine-tuned FCOS (Object Detection, COCO 2017 val)",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val (5,000 images)",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "FCOS",
+        "Finetuned FCOS"
+      ],
+      "npp_training_mode": "Downstream FCOS fine-tuned on BPG-decoded images; NPP trained for fine-tuned FCOS",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.1,
+          0.15,
+          0.2
+        ]
+      },
+      "y_axis": {
+        "label": "mAP",
+        "ticks": [
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 1.11e-16,
+        "y": 1.12e-07
+      },
+      "curves": {
+        "BPG+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.076,
+              "metric": 0.294
+            },
+            {
+              "bpp": 0.112,
+              "metric": 0.338
+            },
+            {
+              "bpp": 0.186,
+              "metric": 0.38
+            },
+            {
+              "bpp": 0.212,
+              "metric": 0.388
+            }
+          ]
+        },
+        "Ours+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.085,
+              "metric": 0.331
+            },
+            {
+              "bpp": 0.124,
+              "metric": 0.367
+            },
+            {
+              "bpp": 0.16,
+              "metric": 0.386
+            },
+            {
+              "bpp": 0.188,
+              "metric": 0.393
+            }
+          ]
+        },
+        "Finetuned FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 3,
+          "points": [
+            {
+              "bpp": 0.0762,
+              "metric": 0.363
+            },
+            {
+              "bpp": 0.1116,
+              "metric": 0.374
+            },
+            {
+              "bpp": 0.1851,
+              "metric": 0.392
+            }
+          ]
+        },
+        "Ours+Finetuned FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.0828,
+              "metric": 0.371
+            },
+            {
+              "bpp": 0.0956,
+              "metric": 0.376
+            },
+            {
+              "bpp": 0.1344,
+              "metric": 0.386
+            },
+            {
+              "bpp": 0.1613,
+              "metric": 0.393
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "Finetuned FCOS",
+          "test_curve": "Ours+Finetuned FCOS",
+          "paper_reported_bdbr_pct": -17.31,
+          "paper_reported_note": "Sec IV.D.5 text (17.31% bitrate savings)",
+          "computed_bd_rate_poly3_pct": -17.29,
+          "computed_bd_rate_pchip_pct": -17.24,
+          "computed_bd_metric_pchip": 0.0063,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+FCOS",
+          "test_curve": "Ours+FCOS",
+          "paper_reported_bdbr_pct": null,
+          "paper_reported_note": "Non-finetuned reference curves plotted in Fig 6(a)",
+          "computed_bd_rate_poly3_pct": -18.15,
+          "computed_bd_rate_pchip_pct": -20.28,
+          "computed_bd_metric_pchip": 0.019,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 6(b)": {
+      "page": 7,
+      "title": "Fine-tuned ResNet50 (Image Classification, ImageNet val)",
+      "task": "image_classification",
+      "dataset": "ImageNet (ILSVRC 2012) val (50,000 images)",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "ResNet50",
+        "Finetuned ResNet50"
+      ],
+      "npp_training_mode": "Downstream ResNet50 fine-tuned on BPG-decoded images; NPP trained for fine-tuned ResNet50",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "y_axis": {
+        "label": "Top1 Accuracy, %",
+        "ticks": [
+          52.5,
+          55.0,
+          57.5,
+          60.0,
+          62.5,
+          65.0,
+          67.5,
+          70.0,
+          72.5
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 1.19e-06,
+        "y": 0.000105
+      },
+      "curves": {
+        "BPG+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.23,
+              "metric": 52.71
+            },
+            {
+              "bpp": 0.3231,
+              "metric": 59.32
+            },
+            {
+              "bpp": 0.5906,
+              "metric": 66.63
+            },
+            {
+              "bpp": 0.8287,
+              "metric": 71.24
+            }
+          ]
+        },
+        "Ours+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.2146,
+              "metric": 57.21
+            },
+            {
+              "bpp": 0.2835,
+              "metric": 61.32
+            },
+            {
+              "bpp": 0.4732,
+              "metric": 67.23
+            },
+            {
+              "bpp": 0.8043,
+              "metric": 71.94
+            }
+          ]
+        },
+        "Finetuned ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 3,
+          "points": [
+            {
+              "bpp": 0.1955,
+              "metric": 62.73
+            },
+            {
+              "bpp": 0.3224,
+              "metric": 66.13
+            },
+            {
+              "bpp": 0.5891,
+              "metric": 69.14
+            }
+          ]
+        },
+        "Ours+Finetuned ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 3,
+          "points": [
+            {
+              "bpp": 0.186,
+              "metric": 64.43
+            },
+            {
+              "bpp": 0.319,
+              "metric": 67.33
+            },
+            {
+              "bpp": 0.523,
+              "metric": 69.34
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "Finetuned ResNet50",
+          "test_curve": "Ours+Finetuned ResNet50",
+          "paper_reported_bdbr_pct": -21.27,
+          "paper_reported_note": "Sec IV.D.5 text (21.27% bitrate savings)",
+          "computed_bd_rate_poly3_pct": -21.3,
+          "computed_bd_rate_pchip_pct": -21.24,
+          "computed_bd_metric_pchip": 1.2952,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG+ResNet50",
+          "test_curve": "Ours+ResNet50",
+          "paper_reported_bdbr_pct": null,
+          "paper_reported_note": "Non-finetuned reference curves plotted in Fig 6(b)",
+          "computed_bd_rate_poly3_pct": -23.07,
+          "computed_bd_rate_pchip_pct": -22.88,
+          "computed_bd_metric_pchip": 3.2805,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(a)": {
+      "page": 8,
+      "title": "Ablation Study (Object Detection, FCOS, COCO)",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val (5,000 images)",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "FCOS"
+      ],
+      "npp_training_mode": "Ablation: BPG vs NPP+Minnen (proxy fwd & bwd) vs Ours (single QAL NPP, BPG fwd + proxy bwd) vs Ours(Multiple) (separate NPP per QP)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.1,
+          0.15,
+          0.2,
+          0.25
+        ]
+      },
+      "y_axis": {
+        "label": "mAP",
+        "ticks": [
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 6.39e-08,
+        "y": 2.36e-07
+      },
+      "curves": {
+        "BPG": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.076,
+              "metric": 0.294
+            },
+            {
+              "bpp": 0.112,
+              "metric": 0.338
+            },
+            {
+              "bpp": 0.186,
+              "metric": 0.38
+            },
+            {
+              "bpp": 0.212,
+              "metric": 0.388
+            },
+            {
+              "bpp": 0.275,
+              "metric": 0.4
+            }
+          ]
+        },
+        "NPP+Minnen": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.074,
+              "metric": 0.315
+            },
+            {
+              "bpp": 0.132,
+              "metric": 0.369
+            },
+            {
+              "bpp": 0.183,
+              "metric": 0.387
+            },
+            {
+              "bpp": 0.259,
+              "metric": 0.401
+            }
+          ]
+        },
+        "Ours": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 6,
+          "points": [
+            {
+              "bpp": 0.085,
+              "metric": 0.33
+            },
+            {
+              "bpp": 0.097,
+              "metric": 0.346
+            },
+            {
+              "bpp": 0.117,
+              "metric": 0.361
+            },
+            {
+              "bpp": 0.15,
+              "metric": 0.381
+            },
+            {
+              "bpp": 0.171,
+              "metric": 0.388
+            },
+            {
+              "bpp": 0.235,
+              "metric": 0.4
+            }
+          ]
+        },
+        "Ours(Multiple)": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.085,
+              "metric": 0.331
+            },
+            {
+              "bpp": 0.125,
+              "metric": 0.368
+            },
+            {
+              "bpp": 0.176,
+              "metric": 0.391
+            },
+            {
+              "bpp": 0.25,
+              "metric": 0.405
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG",
+          "test_curve": "NPP+Minnen",
+          "paper_reported_bdbr_pct": -14.6,
+          "paper_reported_note": "Sec IV.D.2 text (~14.6% bitrate reduction)",
+          "computed_bd_rate_poly3_pct": -16.07,
+          "computed_bd_rate_pchip_pct": -17.15,
+          "computed_bd_metric_pchip": 0.0138,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG",
+          "test_curve": "Ours",
+          "paper_reported_bdbr_pct": -20.3,
+          "paper_reported_note": "Sec IV.D.2 text (20.3% bitrate reduction; Table II says -20.2%)",
+          "computed_bd_rate_poly3_pct": -18.77,
+          "computed_bd_rate_pchip_pct": -19.34,
+          "computed_bd_metric_pchip": 0.0164,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "BPG",
+          "test_curve": "Ours(Multiple)",
+          "paper_reported_bdbr_pct": null,
+          "paper_reported_note": "Sec IV.D.3 text (largely equivalent, slight gain at high bitrate)",
+          "computed_bd_rate_poly3_pct": -19.23,
+          "computed_bd_rate_pchip_pct": -20.67,
+          "computed_bd_metric_pchip": 0.0171,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(b)": {
+      "page": 8,
+      "title": "Cross-Codec Transfer to JPEG (Object Detection, COCO)",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val (5,000 images)",
+      "codecs": [
+        "JPEG (libjpeg-turbo)"
+      ],
+      "backbones": [
+        "FCOS",
+        "Faster RCNN"
+      ],
+      "npp_training_mode": "Zero-shot cross-codec transfer of BPG+FCOS-trained NPP to JPEG without fine-tuning",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ]
+      },
+      "y_axis": {
+        "label": "mAP",
+        "ticks": [
+          0.24,
+          0.26,
+          0.28,
+          0.3,
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 4.05e-07,
+        "y": 2.84e-07
+      },
+      "curves": {
+        "JPEG+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 6,
+          "points": [
+            {
+              "bpp": 0.319,
+              "metric": 0.286
+            },
+            {
+              "bpp": 0.354,
+              "metric": 0.333
+            },
+            {
+              "bpp": 0.417,
+              "metric": 0.376
+            },
+            {
+              "bpp": 0.492,
+              "metric": 0.391
+            },
+            {
+              "bpp": 0.542,
+              "metric": 0.401
+            },
+            {
+              "bpp": 0.587,
+              "metric": 0.41
+            }
+          ]
+        },
+        "Ours(Trans.)+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 6,
+          "points": [
+            {
+              "bpp": 0.287,
+              "metric": 0.273
+            },
+            {
+              "bpp": 0.311,
+              "metric": 0.315
+            },
+            {
+              "bpp": 0.359,
+              "metric": 0.362
+            },
+            {
+              "bpp": 0.419,
+              "metric": 0.381
+            },
+            {
+              "bpp": 0.457,
+              "metric": 0.392
+            },
+            {
+              "bpp": 0.501,
+              "metric": 0.402
+            }
+          ]
+        },
+        "JPEG+Faster RCNN": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.318,
+              "metric": 0.23
+            },
+            {
+              "bpp": 0.354,
+              "metric": 0.28
+            },
+            {
+              "bpp": 0.417,
+              "metric": 0.335
+            },
+            {
+              "bpp": 0.543,
+              "metric": 0.371
+            },
+            {
+              "bpp": 0.587,
+              "metric": 0.381
+            }
+          ]
+        },
+        "Ours(Trans.)+Faster RCNN": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.311,
+              "metric": 0.25
+            },
+            {
+              "bpp": 0.359,
+              "metric": 0.315
+            },
+            {
+              "bpp": 0.419,
+              "metric": 0.345
+            },
+            {
+              "bpp": 0.46,
+              "metric": 0.362
+            },
+            {
+              "bpp": 0.498,
+              "metric": 0.371
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "JPEG+FCOS",
+          "test_curve": "Ours(Trans.)+FCOS",
+          "paper_reported_bdbr_pct": -8.5,
+          "paper_reported_note": "Sec IV.C.3 text (exceeding 8.5% bitrate reduction)",
+          "computed_bd_rate_poly3_pct": -7.59,
+          "computed_bd_rate_pchip_pct": -7.46,
+          "computed_bd_metric_pchip": 0.0153,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "JPEG+Faster RCNN",
+          "test_curve": "Ours(Trans.)+Faster RCNN",
+          "paper_reported_bdbr_pct": -10.0,
+          "paper_reported_note": "Sec IV.C.3 text (exceeding 10.0% bitrate reduction)",
+          "computed_bd_rate_poly3_pct": -7.18,
+          "computed_bd_rate_pchip_pct": -7.32,
+          "computed_bd_metric_pchip": 0.0189,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(c)": {
+      "page": 8,
+      "title": "Cross-Codec Transfer to VVC (Image Classification, ImageNet)",
+      "task": "image_classification",
+      "dataset": "ImageNet (ILSVRC 2012) val (50,000 images)",
+      "codecs": [
+        "VVC (VVenC)"
+      ],
+      "backbones": [
+        "ResNet50",
+        "ResNeSt50"
+      ],
+      "npp_training_mode": "Zero-shot cross-codec transfer of BPG+ResNet50-trained NPP to VVC (VVenC) without fine-tuning",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.1,
+          0.15,
+          0.2,
+          0.25
+        ]
+      },
+      "y_axis": {
+        "label": "Top1 Accuracy, %",
+        "ticks": [
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 3.96e-08,
+        "y": 1.37e-05
+      },
+      "curves": {
+        "VVC+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.09,
+              "metric": 29.96
+            },
+            {
+              "bpp": 0.122,
+              "metric": 38.18
+            },
+            {
+              "bpp": 0.164,
+              "metric": 46.39
+            },
+            {
+              "bpp": 0.22,
+              "metric": 54.01
+            }
+          ]
+        },
+        "Ours(Trans.)+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.082,
+              "metric": 28.96
+            },
+            {
+              "bpp": 0.107,
+              "metric": 38.38
+            },
+            {
+              "bpp": 0.13,
+              "metric": 45.89
+            },
+            {
+              "bpp": 0.176,
+              "metric": 52.8
+            },
+            {
+              "bpp": 0.248,
+              "metric": 59.22
+            }
+          ]
+        },
+        "VVC+ResNeSt50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.09,
+              "metric": 39.98
+            },
+            {
+              "bpp": 0.122,
+              "metric": 46.89
+            },
+            {
+              "bpp": 0.164,
+              "metric": 56.31
+            },
+            {
+              "bpp": 0.22,
+              "metric": 61.73
+            }
+          ]
+        },
+        "Ours(Trans.)+ResNeSt50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 5,
+          "points": [
+            {
+              "bpp": 0.082,
+              "metric": 38.58
+            },
+            {
+              "bpp": 0.107,
+              "metric": 46.99
+            },
+            {
+              "bpp": 0.13,
+              "metric": 54.61
+            },
+            {
+              "bpp": 0.176,
+              "metric": 59.62
+            },
+            {
+              "bpp": 0.248,
+              "metric": 64.93
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "VVC+ResNet50",
+          "test_curve": "Ours(Trans.)+ResNet50",
+          "paper_reported_bdbr_pct": -15.6,
+          "paper_reported_note": "Sec IV.C.3 text (more than 15.6% bitrate reduction)",
+          "computed_bd_rate_poly3_pct": -14.61,
+          "computed_bd_rate_pchip_pct": -14.59,
+          "computed_bd_metric_pchip": 4.4564,
+          "computed_source": "computed-from-vector-extracted-figure"
+        },
+        {
+          "anchor_curve": "VVC+ResNeSt50",
+          "test_curve": "Ours(Trans.)+ResNeSt50",
+          "paper_reported_bdbr_pct": -12.9,
+          "paper_reported_note": "Sec IV.C.3 text (more than 12.9% bitrate reduction)",
+          "computed_bd_rate_poly3_pct": -11.97,
+          "computed_bd_rate_pchip_pct": -11.81,
+          "computed_bd_metric_pchip": 3.0804,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(d)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Detection -> Classification (ResNet50)",
+      "task": "image_classification",
+      "dataset": "ImageNet (ILSVRC 2012) val (50,000 images)",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "ResNet50"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Detection(FCOS)-trained NPP -> Image Classification(ResNet50)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45
+        ]
+      },
+      "y_axis": {
+        "label": "Top1 Accuracy, %",
+        "ticks": [
+          50.0,
+          52.5,
+          55.0,
+          57.5,
+          60.0,
+          62.5,
+          65.0
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 5.89e-07,
+        "y": 5.79e-05
+      },
+      "curves": {
+        "BPG+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.195,
+              "metric": 49.59
+            },
+            {
+              "bpp": 0.256,
+              "metric": 54.28
+            },
+            {
+              "bpp": 0.32,
+              "metric": 58.05
+            },
+            {
+              "bpp": 0.437,
+              "metric": 62.62
+            }
+          ]
+        },
+        "Ours(Trans.)+ResNet50": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.162,
+              "metric": 50.0
+            },
+            {
+              "bpp": 0.236,
+              "metric": 58.6
+            },
+            {
+              "bpp": 0.296,
+              "metric": 61.4
+            },
+            {
+              "bpp": 0.467,
+              "metric": 66.0
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+ResNet50",
+          "test_curve": "Ours(Trans.)+ResNet50",
+          "paper_reported_bdbr_pct": -21.7,
+          "paper_reported_note": "Table IV (-21.7%)",
+          "computed_bd_rate_poly3_pct": -27.01,
+          "computed_bd_rate_pchip_pct": -26.41,
+          "computed_bd_metric_pchip": 4.5773,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(e)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Detection -> Semantic Segmentation (Legend: PSPNet; Table IV: DeepLabV3)",
+      "task": "semantic_segmentation",
+      "dataset": "Not specified in paper",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "PSPNet (figure legend) / DeepLabV3 (Table IV & Sec IV.A.1)"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Detection(FCOS)-trained NPP -> Semantic Segmentation",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.06,
+          0.08,
+          0.1,
+          0.12,
+          0.14,
+          0.16,
+          0.18
+        ]
+      },
+      "y_axis": {
+        "label": "mIOU",
+        "ticks": [
+          22.5,
+          27.0,
+          31.5,
+          36.0,
+          40.5,
+          45.0,
+          49.5,
+          54.0,
+          58.5
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 4.5e-07,
+        "y": 0.000218
+      },
+      "curves": {
+        "Base+PSPNet": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.056,
+              "metric": 23.16
+            },
+            {
+              "bpp": 0.09,
+              "metric": 36.94
+            },
+            {
+              "bpp": 0.13,
+              "metric": 48.9
+            },
+            {
+              "bpp": 0.184,
+              "metric": 57.7
+            }
+          ]
+        },
+        "Ours(Trans.)+PSPNet": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.069,
+              "metric": 33.21
+            },
+            {
+              "bpp": 0.094,
+              "metric": 42.55
+            },
+            {
+              "bpp": 0.132,
+              "metric": 53.07
+            },
+            {
+              "bpp": 0.185,
+              "metric": 60.44
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "Base+PSPNet",
+          "test_curve": "Ours(Trans.)+PSPNet",
+          "paper_reported_bdbr_pct": -12.3,
+          "paper_reported_note": "Table IV (-12.3%, column labeled DeepLabV3; Fig 7(e) legend says PSPNet)",
+          "computed_bd_rate_poly3_pct": -12.31,
+          "computed_bd_rate_pchip_pct": -12.5,
+          "computed_bd_metric_pchip": 3.8271,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(f)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Detection -> Pose Estimation (Deeppose)",
+      "task": "pose_estimation",
+      "dataset": "Not specified in paper",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "Deeppose"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Detection(FCOS)-trained NPP -> Pose Estimation(Deeppose)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ]
+      },
+      "y_axis": {
+        "label": "AP",
+        "ticks": [
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4,
+          0.42,
+          0.44,
+          0.46,
+          0.48
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 1.18e-06,
+        "y": 6.38e-07
+      },
+      "curves": {
+        "BPG+Deeppose": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.157,
+              "metric": 0.326
+            },
+            {
+              "bpp": 0.251,
+              "metric": 0.382
+            },
+            {
+              "bpp": 0.442,
+              "metric": 0.444
+            },
+            {
+              "bpp": 0.651,
+              "metric": 0.479
+            }
+          ]
+        },
+        "Ours(Trans.)+Deeppose": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.184,
+              "metric": 0.386
+            },
+            {
+              "bpp": 0.261,
+              "metric": 0.425
+            },
+            {
+              "bpp": 0.388,
+              "metric": 0.453
+            },
+            {
+              "bpp": 0.588,
+              "metric": 0.472
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+Deeppose",
+          "test_curve": "Ours(Trans.)+Deeppose",
+          "paper_reported_bdbr_pct": -25.6,
+          "paper_reported_note": "Table IV (-25.6%); Sec IV.C.2 text says 24.6%",
+          "computed_bd_rate_poly3_pct": -24.66,
+          "computed_bd_rate_pchip_pct": -25.04,
+          "computed_bd_metric_pchip": 0.0272,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(g)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Classification -> Object Detection (FCOS)",
+      "task": "object_detection",
+      "dataset": "COCO 2017 val (5,000 images)",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "FCOS"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Classification(ResNet50)-trained NPP -> Object Detection(FCOS)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.12,
+          0.14,
+          0.16,
+          0.18,
+          0.2
+        ]
+      },
+      "y_axis": {
+        "label": "mAP",
+        "ticks": [
+          0.34,
+          0.35,
+          0.36,
+          0.37,
+          0.38,
+          0.39
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 1.43e-07,
+        "y": 2.13e-08
+      },
+      "curves": {
+        "BPG+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.112,
+              "metric": 0.338
+            },
+            {
+              "bpp": 0.145,
+              "metric": 0.364
+            },
+            {
+              "bpp": 0.186,
+              "metric": 0.38
+            },
+            {
+              "bpp": 0.212,
+              "metric": 0.388
+            }
+          ]
+        },
+        "Ours(Trans.)+FCOS": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.119,
+              "metric": 0.362
+            },
+            {
+              "bpp": 0.132,
+              "metric": 0.369
+            },
+            {
+              "bpp": 0.18,
+              "metric": 0.385
+            },
+            {
+              "bpp": 0.203,
+              "metric": 0.39
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+FCOS",
+          "test_curve": "Ours(Trans.)+FCOS",
+          "paper_reported_bdbr_pct": -13.9,
+          "paper_reported_note": "Table IV (-13.9%)",
+          "computed_bd_rate_poly3_pct": -13.86,
+          "computed_bd_rate_pchip_pct": -13.66,
+          "computed_bd_metric_pchip": 0.0097,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(h)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Classification -> Semantic Segmentation (DeepLabv3)",
+      "task": "semantic_segmentation",
+      "dataset": "Not specified in paper",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "DeepLabv3"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Classification(ResNet50)-trained NPP -> Semantic Segmentation(DeepLabv3)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.06,
+          0.08,
+          0.1,
+          0.12
+        ]
+      },
+      "y_axis": {
+        "label": "mIOU",
+        "ticks": [
+          31.5,
+          36.0,
+          40.5,
+          45.0,
+          49.5,
+          54.0
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 2.35e-08,
+        "y": 8.59e-06
+      },
+      "curves": {
+        "Base+DeepLabv3": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.056,
+              "metric": 31.21
+            },
+            {
+              "bpp": 0.071,
+              "metric": 37.64
+            },
+            {
+              "bpp": 0.09,
+              "metric": 44.03
+            },
+            {
+              "bpp": 0.13,
+              "metric": 55.26
+            }
+          ]
+        },
+        "Ours(Trans.)+DeepLabv3": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.065,
+              "metric": 38.0
+            },
+            {
+              "bpp": 0.075,
+              "metric": 41.22
+            },
+            {
+              "bpp": 0.09,
+              "metric": 47.75
+            },
+            {
+              "bpp": 0.119,
+              "metric": 54.96
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "Base+DeepLabv3",
+          "test_curve": "Ours(Trans.)+DeepLabv3",
+          "paper_reported_bdbr_pct": -12.6,
+          "paper_reported_note": "Table IV (-12.6%)",
+          "computed_bd_rate_poly3_pct": -10.45,
+          "computed_bd_rate_pchip_pct": -9.94,
+          "computed_bd_metric_pchip": 3.013,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    },
+    "Fig. 7(i)": {
+      "page": 8,
+      "title": "Inter-Task Transfer: Classification -> Pose Estimation (Deeppose)",
+      "task": "pose_estimation",
+      "dataset": "Not specified in paper",
+      "codecs": [
+        "BPG"
+      ],
+      "backbones": [
+        "Deeppose"
+      ],
+      "npp_training_mode": "Zero-shot inter-task transfer: Classification(ResNet50)-trained NPP -> Pose Estimation(Deeppose)",
+      "x_axis": {
+        "label": "Bpp",
+        "ticks": [
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "y_axis": {
+        "label": "AP",
+        "ticks": [
+          0.32,
+          0.34,
+          0.36,
+          0.38,
+          0.4,
+          0.42,
+          0.44
+        ]
+      },
+      "vector_calibration_max_err": {
+        "x": 7.74e-07,
+        "y": 4.82e-07
+      },
+      "curves": {
+        "BPG+Deeppose": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.157,
+              "metric": 0.326
+            },
+            {
+              "bpp": 0.251,
+              "metric": 0.382
+            },
+            {
+              "bpp": 0.338,
+              "metric": 0.412
+            },
+            {
+              "bpp": 0.442,
+              "metric": 0.444
+            }
+          ]
+        },
+        "Ours(Trans.)+Deeppose": {
+          "source": "vector-extracted-from-pdf-figure",
+          "num_points": 4,
+          "points": [
+            {
+              "bpp": 0.15,
+              "metric": 0.334
+            },
+            {
+              "bpp": 0.213,
+              "metric": 0.382
+            },
+            {
+              "bpp": 0.358,
+              "metric": 0.429
+            },
+            {
+              "bpp": 0.431,
+              "metric": 0.449
+            }
+          ]
+        }
+      },
+      "bd_comparisons": [
+        {
+          "anchor_curve": "BPG+Deeppose",
+          "test_curve": "Ours(Trans.)+Deeppose",
+          "paper_reported_bdbr_pct": -14.4,
+          "paper_reported_note": "Table IV (-14.4%)",
+          "computed_bd_rate_poly3_pct": -12.47,
+          "computed_bd_rate_pchip_pct": -12.42,
+          "computed_bd_metric_pchip": 0.0145,
+          "computed_source": "computed-from-vector-extracted-figure"
+        }
+      ]
+    }
+  },
+  "internal_discrepancies": [
+    {
+      "id": "D1",
+      "location": "Table II (p. 6) vs Sec. IV.B.1 (p. 6), IV.C.1 (p. 7), IV.D.2 (p. 8)",
+      "detail": "Table II reports BDBR vs BPG as FCOS=-20.2%, Faster RCNN=-18.2%, RetinaNet=-17.3%, whereas body text states bitrate savings of 20.3% (FCOS), 19.5% (Faster RCNN), and 18.8% (RetinaNet)."
+    },
+    {
+      "id": "D2",
+      "location": "Table IV (p. 7) vs Sec. IV.C.2 (p. 7)",
+      "detail": "Table IV reports Detection(FCOS)->Pose(Deeppose) BDBR as -25.6%, whereas Sec. IV.C.2 text states 24.6%. Cubic poly3 BDBR on Fig. 7(f) vector points gives -24.66% (matching text), PCHIP gives -25.04%."
+    },
+    {
+      "id": "D3",
+      "location": "Fig. 7(e) legend (p. 8) vs Sec. IV.A.1 (p. 5), Table IV (p. 7), Fig. 7(h) legend (p. 8)",
+      "detail": "Sec. IV.A.1 and Table IV name DeepLabv3/DeepLabV3 for semantic segmentation (matching Fig. 7h legend), but Fig. 7(e) (Det->Seg) legend says 'PSPNet' ('Ours(Trans.)+PSPNet', 'Base+PSPNet') and has distinctly lower baseline mIOU at identical bpp (36.94 vs 44.03 at 0.090 bpp), confirming Fig. 7(e) used PSPNet."
+    },
+    {
+      "id": "D4",
+      "location": "Fig. 7(b) & 7(c) (p. 8) vs Sec. IV.C.3 (p. 7) & Table VI (p. 10)",
+      "detail": "Table VI lists 4 JPEG qualities {10,20,40,65} and 5 VVC QPs {43,40,37,32,28}, yet Fig. 7(b) plots 6 points (FCOS) / 5 points (Faster RCNN), and Fig. 7(c) plots 4 points (VVC baseline) / 5 points (Ours). All-point poly3 BDBR from plotted curves gives -7.59%/-7.18% for JPEG (text says '>8.5%'/'>10.0%') and -14.61%/-11.97% for VVC (text says '>15.6%'/'>12.9%'; upper-4 subset of Ours gives -17.52%/-14.06%)."
+    },
+    {
+      "id": "D5",
+      "location": "Fig. 5(a) (p. 6) vs Table V (p. 9) & Sec. IV.A.2 (p. 5)",
+      "detail": "Sec. IV.A.2 lists 5 training QPs {28,31,34,37,41} and Table I/VI list 6 QPs {44..28}. In Fig. 5(a), Ours+FCOS plots 8 points, BPG+FCOS plots 6 points, while Faster RCNN and RetinaNet plot 5 points (matching Table V's 4 QPs plus QP=28)."
+    },
+    {
+      "id": "D6",
+      "location": "Fig. 5(b) (p. 6)",
+      "detail": "BPG+Swin Transformer and BPG+Vision Transformer omit the ~0.32 bpp point (4 points plotted vs 5 for BPG+ResNet50), causing sensitivity between poly3 and PCHIP BD-Rate."
+    },
+    {
+      "id": "D7",
+      "location": "Fig. 2 (p. 3) & Refs [4, 7] vs Section IV",
+      "detail": "ResNeXt50 (depicted in Fig. 2) and YOLOv3 (cited as [4]) have NO experimental evaluation in the paper."
+    },
+    {
+      "id": "D8",
+      "location": "Section IV.A (p. 5)",
+      "detail": "Semantic segmentation and pose estimation datasets/splits, pretrained library sources (torchvision/Detectron2/MMDetection/timm), exact architecture sub-variants (e.g., Swin-T/S/B, ViT-B/16, detector FPN backbone), BPG chroma format, and VVenC preset are omitted."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model checkpoints & archives (large binaries)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# Raw datasets & temporary codec binaries/workdirs
+data/raw/
+tmp/
+.tmp/
+*.bpg
+*.266
+*.vvc
+*.yuv
+*.bin
+bpgenc
+bpgdec
+bpgenc.exe
+bpgdec.exe
+vvencapp
+vvdecapp
+vvencapp.exe
+vvdecapp.exe
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

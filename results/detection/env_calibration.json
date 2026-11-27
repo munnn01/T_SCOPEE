@@ -1,0 +1,36 @@
+{
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "cuda_available": true,
+  "cpu_count": 12,
+  "content_free_gb": 209.51,
+  "bpgdec_ppm_support": false,
+  "kodak_bpg": {
+    "44": {"bpp": 0.12706, "psnr_db": 27.896},
+    "41": {"bpp": 0.20296, "psnr_db": 29.337},
+    "37": {"bpp": 0.36483, "psnr_db": 31.502},
+    "34": {"bpp": 0.54453, "psnr_db": 33.396},
+    "31": {"bpp": 0.76876, "psnr_db": 35.175},
+    "28": {"bpp": 1.05524, "psnr_db": 37.049}
+  },
+  "kodak_jpeg": {
+    "10": {"bpp": 0.32659, "psnr_db": 26.672, "psnr_matched_bpg_qp": 44.0, "psnr_matched_severity": 0.88},
+    "20": {"bpp": 0.50827, "psnr_db": 29.145, "psnr_matched_bpg_qp": 41.4, "psnr_matched_severity": 0.776},
+    "30": {"bpp": 0.65979, "psnr_db": 30.491, "psnr_matched_bpg_qp": 38.87, "psnr_matched_severity": 0.6747},
+    "40": {"bpp": 0.78557, "psnr_db": 31.422, "psnr_matched_bpg_qp": 37.15, "psnr_matched_severity": 0.6059},
+    "50": {"bpp": 0.90552, "psnr_db": 32.174, "psnr_matched_bpg_qp": 35.94, "psnr_matched_severity": 0.5574},
+    "65": {"bpp": 1.12648, "psnr_db": 33.36, "psnr_matched_bpg_qp": 34.06, "psnr_matched_severity": 0.4823}
+  },
+  "jpeg_psnr_matched_severity_map": {"10": 0.88, "20": 0.776, "30": 0.6747, "40": 0.6059, "50": 0.5574, "65": 0.4823},
+  "coco100_bpg": {
+    "qp37_m8": {"bpp": 0.43091, "sec_per_100": 7.47, "est_sec_5000": 373.7},
+    "qp37_m6": {"bpp": 0.43222, "sec_per_100": 6.0, "est_sec_5000": 300.2},
+    "qp37_m5": {"bpp": 0.48302, "sec_per_100": 4.21, "est_sec_5000": 210.6},
+    "qp37_m4": {"bpp": 0.483, "sec_per_100": 4.3, "est_sec_5000": 214.8},
+    "qp44_m8": {"bpp": 0.1592}, "qp41_m8": {"bpp": 0.25089}, "qp34_m8": {"bpp": 0.62925}, "qp31_m8": {"bpp": 0.87549}, "qp28_m8": {"bpp": 1.20046}
+  },
+  "coco100_jpeg": {
+    "10": {"bpp": 0.34761, "sec_per_100": 0.19}, "20": {"bpp": 0.53017, "sec_per_100": 0.2},
+    "30": {"bpp": 0.68685, "sec_per_100": 0.21}, "40": {"bpp": 0.81914, "sec_per_100": 0.21},
+    "50": {"bpp": 0.94919, "sec_per_100": 0.21}, "65": {"bpp": 1.20191, "sec_per_100": 0.22}
+  }
+}

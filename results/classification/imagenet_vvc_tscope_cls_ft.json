@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-26T17:56:28.867180+00:00",
+  "codec": "vvc",
+  "codec_config": {
+    "tool": "vvencapp/vvdecapp (Fraunhofer HHI)",
+    "chroma": "yuv420",
+    "preset": "faster",
+    "qpa": 0,
+    "internal_bitdepth": 8
+  },
+  "variant": "tscope_cls_ft",
+  "checkpoint": "/content/tscope_cls/ckpts/tscope_cls_bpg_ft.pt",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cpu_count": 12,
+    "codec_workers": 12
+  },
+  "dataset": {
+    "manifest_source": "hf:benjamin-paine/imagenet-1k-256x256:validation",
+    "num_images": 5000,
+    "num_classes": 1000,
+    "num_per_class_requested": 5,
+    "seed": 42,
+    "sampling_method": "deterministic_class_stratified_5_per_class_1000_classes_seed42",
+    "preprocessing": "Resize(256, bilinear) + CenterCrop(224) before codec",
+    "image_shape": [224, 224, 3]
+  },
+  "qps": [43, 40, 37, 32, 28],
+  "backbones": ["resnet50", "resnest50d"],
+  "clean_uncompressed": {
+    "resnet50": {"top1_acc": 73.42, "top5_acc": 91.48, "correct1": 3671, "correct5": 4574},
+    "resnest50d": {"top1_acc": 79.04, "top5_acc": 94.22, "correct1": 3952, "correct5": 4711}
+  },
+  "per_qp": {
+    "43": {
+      "qp": 43, "bpp": 0.155695, "bpp_std": 0.067522, "bpp_median": 0.143973,
+      "total_bytes": 4882580, "total_pixels": 250880000, "psnr_vs_orig_db": 25.1135,
+      "codec_wall_s": 55.49, "eval_wall_s": 7.38, "total_wall_s": 85.84,
+      "preprocess_stats": {"mean_eff_attn": 0.57682, "mean_edit_mse": 0.00079, "preprocess_gpu_time_s": 9.0407, "preprocess_ms_per_img": 1.8081, "severity": 0.84, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 49.22, "top5_acc": 73.66, "correct1": 2461, "correct5": 3683},
+        "resnest50d": {"top1_acc": 57.84, "top5_acc": 79.76, "correct1": 2892, "correct5": 3988}
+      }
+    },
+    "40": {
+      "qp": 40, "bpp": 0.253802, "bpp_std": 0.130895, "bpp_median": 0.226722,
+      "total_bytes": 7959230, "total_pixels": 250880000, "psnr_vs_orig_db": 26.8087,
+      "codec_wall_s": 61.46, "eval_wall_s": 7.45, "total_wall_s": 91.69,
+      "preprocess_stats": {"mean_eff_attn": 0.71451, "mean_edit_mse": 0.000462, "preprocess_gpu_time_s": 9.0433, "preprocess_ms_per_img": 1.8087, "severity": 0.72, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 57.38, "top5_acc": 80.32, "correct1": 2869, "correct5": 4016},
+        "resnest50d": {"top1_acc": 65.66, "top5_acc": 86.22, "correct1": 3283, "correct5": 4311}
+      }
+    },
+    "37": {
+      "qp": 37, "bpp": 0.42879, "bpp_std": 0.246585, "bpp_median": 0.37221,
+      "total_bytes": 13446867, "total_pixels": 250880000, "psnr_vs_orig_db": 28.9338,
+      "codec_wall_s": 71.58, "eval_wall_s": 7.4, "total_wall_s": 101.8,
+      "preprocess_stats": {"mean_eff_attn": 0.81661, "mean_edit_mse": 0.000267, "preprocess_gpu_time_s": 9.0424, "preprocess_ms_per_img": 1.8085, "severity": 0.6, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 64.52, "top5_acc": 85.54, "correct1": 3226, "correct5": 4277},
+        "resnest50d": {"top1_acc": 71.08, "top5_acc": 90.26, "correct1": 3554, "correct5": 4513}
+      }
+    },
+    "32": {
+      "qp": 32, "bpp": 0.847698, "bpp_std": 0.444819, "bpp_median": 0.765705,
+      "total_bytes": 26583800, "total_pixels": 250880000, "psnr_vs_orig_db": 32.9452,
+      "codec_wall_s": 87.34, "eval_wall_s": 7.31, "total_wall_s": 117.55,
+      "preprocess_stats": {"mean_eff_attn": 0.91467, "mean_edit_mse": 0.000112, "preprocess_gpu_time_s": 9.0392, "preprocess_ms_per_img": 1.8078, "severity": 0.4, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 70.58, "top5_acc": 89.44, "correct1": 3529, "correct5": 4472},
+        "resnest50d": {"top1_acc": 76.14, "top5_acc": 93.12, "correct1": 3807, "correct5": 4656}
+      }
+    },
+    "28": {
+      "qp": 28, "bpp": 1.228019, "bpp_std": 0.581376, "bpp_median": 1.137596,
+      "total_bytes": 38510667, "total_pixels": 250880000, "psnr_vs_orig_db": 35.798,
+      "codec_wall_s": 100.63, "eval_wall_s": 7.43, "total_wall_s": 131.02,
+      "preprocess_stats": {"mean_eff_attn": 0.9468, "mean_edit_mse": 6.2e-05, "preprocess_gpu_time_s": 9.0392, "preprocess_ms_per_img": 1.8078, "severity": 0.24, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 72.16, "top5_acc": 90.38, "correct1": 3608, "correct5": 4519},
+        "resnest50d": {"top1_acc": 77.92, "top5_acc": 93.94, "correct1": 3896, "correct5": 4697}
+      }
+    }
+  },
+  "total_elapsed_s": 527.9
+}

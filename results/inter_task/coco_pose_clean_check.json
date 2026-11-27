@@ -1,0 +1,21 @@
+{
+  "clean_uncompressed": {
+    "deeppose_res50": {
+      "AP": 0.4974,
+      "AP50": 0.80301,
+      "AP75": 0.53806,
+      "AP_medium": 0.48083,
+      "AP_large": 0.53754,
+      "AR": 0.63517
+    },
+    "deeppose_res50_rle": {
+      "AP": 0.71315,
+      "AP50": 0.90501,
+      "AP75": 0.78486,
+      "AP_medium": 0.68422,
+      "AP_large": 0.7607,
+      "AR": 0.74263
+    }
+  },
+  "rle_offset": 0.0
+}

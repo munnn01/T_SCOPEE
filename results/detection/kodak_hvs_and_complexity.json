@@ -1,0 +1,69 @@
+{
+  "dataset": "Kodak (24 lossless PNG images)",
+  "codec": "libbpg (x265, m=8, 4:2:0)",
+  "qps": [44, 41, 37, 34, 31, 28],
+  "lu2024_reference_hvs_bdbr_vs_bpg": {"lpips_pct": 8.5, "ms_ssim_pct": 8.8, "fsim_pct": 7.3},
+  "variants": {
+    "bpg_anchor": {
+      "44": {"bpp": 0.12706, "psnr_db": 27.8964, "ms_ssim": 0.91023, "lpips_alex": 0.34388, "lpips_vgg": 0.44555, "one_minus_lpips_alex": 0.65612, "one_minus_lpips_vgg": 0.55445},
+      "41": {"bpp": 0.20296, "psnr_db": 29.3367, "ms_ssim": 0.93482, "lpips_alex": 0.27238, "lpips_vgg": 0.38817, "one_minus_lpips_alex": 0.72762, "one_minus_lpips_vgg": 0.61183},
+      "37": {"bpp": 0.36483, "psnr_db": 31.5018, "ms_ssim": 0.9593, "lpips_alex": 0.18727, "lpips_vgg": 0.30607, "one_minus_lpips_alex": 0.81273, "one_minus_lpips_vgg": 0.69393},
+      "34": {"bpp": 0.54453, "psnr_db": 33.3964, "ms_ssim": 0.97284, "lpips_alex": 0.13412, "lpips_vgg": 0.24717, "one_minus_lpips_alex": 0.86588, "one_minus_lpips_vgg": 0.75283},
+      "31": {"bpp": 0.76876, "psnr_db": 35.1753, "ms_ssim": 0.98102, "lpips_alex": 0.09656, "lpips_vgg": 0.19961, "one_minus_lpips_alex": 0.90344, "one_minus_lpips_vgg": 0.80039},
+      "28": {"bpp": 1.05524, "psnr_db": 37.0489, "ms_ssim": 0.98694, "lpips_alex": 0.0691, "lpips_vgg": 0.15747, "one_minus_lpips_alex": 0.9309, "one_minus_lpips_vgg": 0.84253}
+    },
+    "tscope_zeroshot": {
+      "44": {"bpp": 0.11854, "psnr_db": 26.8818, "ms_ssim": 0.89811, "lpips_alex": 0.39154, "lpips_vgg": 0.46723, "one_minus_lpips_alex": 0.60846, "one_minus_lpips_vgg": 0.53277},
+      "41": {"bpp": 0.18105, "psnr_db": 27.875, "ms_ssim": 0.9191, "lpips_alex": 0.33787, "lpips_vgg": 0.41931, "one_minus_lpips_alex": 0.66213, "one_minus_lpips_vgg": 0.58069},
+      "37": {"bpp": 0.30876, "psnr_db": 29.1252, "ms_ssim": 0.94001, "lpips_alex": 0.28051, "lpips_vgg": 0.35618, "one_minus_lpips_alex": 0.71949, "one_minus_lpips_vgg": 0.64382},
+      "34": {"bpp": 0.44945, "psnr_db": 30.1026, "ms_ssim": 0.95318, "lpips_alex": 0.24124, "lpips_vgg": 0.30881, "one_minus_lpips_alex": 0.75876, "one_minus_lpips_vgg": 0.69119},
+      "31": {"bpp": 0.62208, "psnr_db": 30.8743, "ms_ssim": 0.96191, "lpips_alex": 0.2137, "lpips_vgg": 0.27087, "one_minus_lpips_alex": 0.7863, "one_minus_lpips_vgg": 0.72913},
+      "28": {"bpp": 0.84217, "psnr_db": 31.5419, "ms_ssim": 0.96851, "lpips_alex": 0.19239, "lpips_vgg": 0.23775, "one_minus_lpips_alex": 0.80761, "one_minus_lpips_vgg": 0.76225}
+    },
+    "tscope_det_ft": {
+      "44": {"bpp": 0.09234, "psnr_db": 25.8572, "ms_ssim": 0.89383, "lpips_alex": 0.42713, "lpips_vgg": 0.47631, "one_minus_lpips_alex": 0.57287, "one_minus_lpips_vgg": 0.52369},
+      "41": {"bpp": 0.13819, "psnr_db": 26.8021, "ms_ssim": 0.91716, "lpips_alex": 0.36974, "lpips_vgg": 0.42091, "one_minus_lpips_alex": 0.63026, "one_minus_lpips_vgg": 0.57909},
+      "37": {"bpp": 0.246, "psnr_db": 28.5132, "ms_ssim": 0.94339, "lpips_alex": 0.28679, "lpips_vgg": 0.34282, "one_minus_lpips_alex": 0.71321, "one_minus_lpips_vgg": 0.65718},
+      "34": {"bpp": 0.39011, "psnr_db": 30.2711, "ms_ssim": 0.9611, "lpips_alex": 0.2177, "lpips_vgg": 0.28183, "one_minus_lpips_alex": 0.7823, "one_minus_lpips_vgg": 0.71817},
+      "31": {"bpp": 0.58641, "psnr_db": 32.0234, "ms_ssim": 0.973, "lpips_alex": 0.15951, "lpips_vgg": 0.22815, "one_minus_lpips_alex": 0.84049, "one_minus_lpips_vgg": 0.77185},
+      "28": {"bpp": 0.86331, "psnr_db": 33.9257, "ms_ssim": 0.98183, "lpips_alex": 0.11096, "lpips_vgg": 0.17909, "one_minus_lpips_alex": 0.88904, "one_minus_lpips_vgg": 0.82091}
+    }
+  },
+  "bdbr_vs_bpg_anchor": {
+    "tscope_zeroshot": {
+      "psnr_db": {"bdbr_pchip_pct": 74.1, "bdbr_poly3_pct": 74.04, "bd_metric_pchip": -2.02127, "overlap_metric_lo": 27.8964, "overlap_metric_hi": 31.5419, "n_pts_anchor": 6, "n_pts_test": 6},
+      "ms_ssim": {"bdbr_pchip_pct": 36.8, "bdbr_poly3_pct": 36.78, "bd_metric_pchip": -0.01238, "overlap_metric_lo": 0.91023, "overlap_metric_hi": 0.96851, "n_pts_anchor": 6, "n_pts_test": 6},
+      "one_minus_lpips_alex": {"bdbr_pchip_pct": 69.27, "bdbr_poly3_pct": 68.69, "bd_metric_pchip": -0.07106, "overlap_metric_lo": 0.65612, "overlap_metric_hi": 0.80761, "n_pts_anchor": 6, "n_pts_test": 6},
+      "one_minus_lpips_vgg": {"bdbr_pchip_pct": 23.38, "bdbr_poly3_pct": 23.34, "bd_metric_pchip": -0.02849, "overlap_metric_lo": 0.55445, "overlap_metric_hi": 0.76225, "n_pts_anchor": 6, "n_pts_test": 6}
+    },
+    "tscope_det_ft": {
+      "psnr_db": {"bdbr_pchip_pct": 47.42, "bdbr_poly3_pct": 47.18, "bd_metric_pchip": -1.55748, "overlap_metric_lo": 27.8964, "overlap_metric_hi": 33.9257, "n_pts_anchor": 6, "n_pts_test": 6},
+      "ms_ssim": {"bdbr_pchip_pct": 0.85, "bdbr_poly3_pct": 0.5, "bd_metric_pchip": -0.00034, "overlap_metric_lo": 0.91023, "overlap_metric_hi": 0.98183, "n_pts_anchor": 6, "n_pts_test": 6},
+      "one_minus_lpips_alex": {"bdbr_pchip_pct": 32.12, "bdbr_poly3_pct": 31.97, "bd_metric_pchip": -0.0382, "overlap_metric_lo": 0.65612, "overlap_metric_hi": 0.88904, "n_pts_anchor": 6, "n_pts_test": 6},
+      "one_minus_lpips_vgg": {"bdbr_pchip_pct": -9.84, "bdbr_poly3_pct": -9.82, "bd_metric_pchip": 0.01404, "overlap_metric_lo": 0.55445, "overlap_metric_hi": 0.82091, "n_pts_anchor": 6, "n_pts_test": 6}
+    }
+  },
+  "complexity_and_latency": {
+    "total_params": 6108814,
+    "params_millions": 6.1088,
+    "lu2024_npp_params_millions": 9.42,
+    "param_reduction_vs_lu2024_pct": 35.15,
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "resolutions": {
+      "224x224": {
+        "height": 224, "width": 224, "single_image_gmacs": 21.8677, "video_k32_gmacs_per_frame": 0.9225,
+        "latency_ms": {
+          "fp32": {"mean_ms": 6.309, "std_ms": 0.094, "p50_ms": 6.29, "p95_ms": 6.462, "fps": 158.49, "peak_vram_mb": 240.72},
+          "bf16": {"mean_ms": 8.582, "std_ms": 0.112, "p50_ms": 8.526, "p95_ms": 8.764, "fps": 116.53, "peak_vram_mb": 232.72}
+        }
+      },
+      "640x384": {
+        "height": 384, "width": 640, "single_image_gmacs": 107.1069, "video_k32_gmacs_per_frame": 4.5183,
+        "latency_ms": {
+          "fp32": {"mean_ms": 12.752, "std_ms": 0.034, "p50_ms": 12.748, "p95_ms": 12.8, "fps": 78.42, "peak_vram_mb": 612.36},
+          "bf16": {"mean_ms": 12.016, "std_ms": 0.02, "p50_ms": 12.016, "p95_ms": 12.039, "fps": 83.22, "peak_vram_mb": 511.33}
+        }
+      }
+    }
+  }
+}

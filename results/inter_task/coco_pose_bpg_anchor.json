@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T07:24:27.781341+00:00",
+  "task": "pose_estimation",
+  "codec": "bpg",
+  "codec_config": {
+    "tool": "bpgenc/bpgdec (Bellard libbpg, x265)",
+    "m_level": 8,
+    "chroma": "420",
+    "bit_depth": 8
+  },
+  "variant": "anchor",
+  "checkpoint": null,
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cpu_count": 12,
+    "codec_workers": 12,
+    "precision": "FP32 (TF32 enabled)"
+  },
+  "dataset": {
+    "name": "COCO 2017 val Keypoints (person_keypoints_val2017.json)",
+    "num_images": 2346,
+    "num_person_instances": 6352,
+    "metric": "Official pycocotools COCOeval('keypoints') AP (0-1 scale)",
+    "protocol": "Top-down GT person bounding boxes (aspect_ratio=192/256, padding=1.25, affine warp 256x192, flip_test=True)",
+    "protocol_note": "Lu et al. (IEEE TCSVT 2024) did not specify the pose estimation dataset in the paper PDF; standard COCO 2017 val Keypoints (2,346 keypoint-annotated person images, 6,352 person instances) is evaluated."
+  },
+  "backbones": {
+    "deeppose_res50": {
+      "source": "OpenMMLab MMPose deeppose_res50_coco_256x192-f6de6c0e_20210205.pth (SmoothL1 regression, 34-d FC)",
+      "checkpoint": "/content/inter_task_ckpts/deeppose_res50_coco_256x192.pth"
+    },
+    "deeppose_res50_rle": {
+      "source": "OpenMMLab MMPose deeppose_res50_coco_256x192_rle-2ea9bb4a_20220616.pth (RLE regression, 68-d FC)",
+      "checkpoint": "/content/inter_task_ckpts/deeppose_res50_coco_256x192_rle.pth",
+      "rle_offset": 0.0
+    }
+  },
+  "qps": [
+    44,
+    41,
+    37,
+    34,
+    31,
+    28
+  ],
+  "clean_uncompressed": {
+    "deeppose_res50": {
+      "AP": 0.4974,
+      "AP50": 0.80301,
+      "AP75": 0.53806,
+      "AP_medium": 0.48083,
+      "AP_large": 0.53754,
+      "AR": 0.63517
+    },
+    "deeppose_res50_rle": {
+      "AP": 0.71315,
+      "AP50": 0.90501,
+      "AP75": 0.78486,
+      "AP_medium": 0.68422,
+      "AP_large": 0.7607,
+      "AR": 0.74263
+    }
+  },
+  "per_qp": {
+    "44": {
+      "qp": 44,
+      "bpp": 0.175707,
+      "mean_img_bpp": 0.176493,
+      "total_bytes": 14093021,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 26.9504,
+      "codec_wall_s": 130.68,
+      "eval_wall_s": 19.91,
+      "total_wall_s": 158.81,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.2871,
+          "AP50": 0.57377,
+          "AP75": 0.2551,
+          "AP_medium": 0.20663,
+          "AP_large": 0.43869,
+          "AR": 0.44972
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.51522,
+          "AP50": 0.75776,
+          "AP75": 0.55032,
+          "AP_medium": 0.40383,
+          "AP_large": 0.66955,
+          "AR": 0.54961
+        }
+      }
+    },
+    "41": {
+      "qp": 41,
+      "bpp": 0.275022,
+      "mean_img_bpp": 0.275946,
+      "total_bytes": 22058871,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 28.3681,
+      "codec_wall_s": 148.06,
+      "eval_wall_s": 19.7,
+      "total_wall_s": 175.87,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.3467,
+          "AP50": 0.65722,
+          "AP75": 0.33022,
+          "AP_medium": 0.28106,
+          "AP_large": 0.46753,
+          "AR": 0.50578
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.57739,
+          "AP50": 0.81931,
+          "AP75": 0.62219,
+          "AP_medium": 0.48754,
+          "AP_large": 0.70188,
+          "AR": 0.61071
+        }
+      }
+    },
+    "37": {
+      "qp": 37,
+      "bpp": 0.472206,
+      "mean_img_bpp": 0.473534,
+      "total_bytes": 37874585,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 30.3545,
+      "codec_wall_s": 177.1,
+      "eval_wall_s": 19.71,
+      "total_wall_s": 205.55,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.40913,
+          "AP50": 0.7283,
+          "AP75": 0.41836,
+          "AP_medium": 0.35998,
+          "AP_large": 0.50113,
+          "AR": 0.56099
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.63561,
+          "AP50": 0.86191,
+          "AP75": 0.69922,
+          "AP_medium": 0.57196,
+          "AP_large": 0.72947,
+          "AR": 0.66965
+        }
+      }
+    },
+    "34": {
+      "qp": 34,
+      "bpp": 0.689473,
+      "mean_img_bpp": 0.690968,
+      "total_bytes": 55301039,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 32.045,
+      "codec_wall_s": 203.27,
+      "eval_wall_s": 19.87,
+      "total_wall_s": 231.5,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.4437,
+          "AP50": 0.75622,
+          "AP75": 0.45947,
+          "AP_medium": 0.40854,
+          "AP_large": 0.51694,
+          "AR": 0.59041
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.66719,
+          "AP50": 0.88224,
+          "AP75": 0.72886,
+          "AP_medium": 0.61805,
+          "AP_large": 0.74106,
+          "AR": 0.69987
+        }
+      }
+    },
+    "31": {
+      "qp": 31,
+      "bpp": 0.955344,
+      "mean_img_bpp": 0.956317,
+      "total_bytes": 76625972,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 33.5582,
+      "codec_wall_s": 230.24,
+      "eval_wall_s": 18.96,
+      "total_wall_s": 256.28,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.46272,
+          "AP50": 0.77428,
+          "AP75": 0.48548,
+          "AP_medium": 0.43376,
+          "AP_large": 0.52392,
+          "AR": 0.60658
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.68572,
+          "AP50": 0.89327,
+          "AP75": 0.75191,
+          "AP_medium": 0.64337,
+          "AP_large": 0.74845,
+          "AR": 0.71669
+        }
+      }
+    },
+    "28": {
+      "qp": 28,
+      "bpp": 1.302956,
+      "mean_img_bpp": 1.302923,
+      "total_bytes": 104507148,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 35.1538,
+      "codec_wall_s": 259.41,
+      "eval_wall_s": 19.05,
+      "total_wall_s": 285.74,
+      "preprocess_stats": {},
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.47835,
+          "AP50": 0.78929,
+          "AP75": 0.51086,
+          "AP_medium": 0.45551,
+          "AP_large": 0.527,
+          "AR": 0.61845
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.69801,
+          "AP50": 0.89462,
+          "AP75": 0.77178,
+          "AP_medium": 0.66266,
+          "AP_large": 0.75398,
+          "AR": 0.72849
+        }
+      }
+    }
+  },
+  "bdbr_vs_anchor": null,
+  "total_elapsed_s": 1313.76
+}

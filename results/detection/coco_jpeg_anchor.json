@@ -1,0 +1,71 @@
+{
+  "dataset": "COCO 2017 val",
+  "num_images": 5000,
+  "codec": "jpeg",
+  "bpg_m_level": null,
+  "variant": "anchor",
+  "ckpt": null,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "q_values": [10, 20, 30, 40, 50, 65],
+  "detectors": {
+    "fcos": "FCOS (ResNet50-FPN)",
+    "frcnn_v1": "Faster R-CNN (ResNet50-FPN v1)",
+    "frcnn_v2": "Faster R-CNN (ResNet50-FPN v2)"
+  },
+  "per_q": {
+    "10": {
+      "q_val": 10, "severity": null, "num_images": 5000, "total_bits": 492036304, "total_pixels": 1368653453,
+      "bpp": 0.3595, "mean_img_bpp": 0.36185, "wall_sec": 365.18,
+      "detectors": {
+        "fcos": {"mAP": 0.11237, "AP50": 0.19416, "AP75": 0.11298, "AP_small": 0.04612, "AP_medium": 0.12879, "AP_large": 0.15835},
+        "frcnn_v1": {"mAP": 0.09562, "AP50": 0.17906, "AP75": 0.09079, "AP_small": 0.04439, "AP_medium": 0.1112, "AP_large": 0.13012},
+        "frcnn_v2": {"mAP": 0.11425, "AP50": 0.19029, "AP75": 0.11527, "AP_small": 0.04871, "AP_medium": 0.12293, "AP_large": 0.17422}
+      }
+    },
+    "20": {
+      "q_val": 20, "severity": null, "num_images": 5000, "total_bits": 757610112, "total_pixels": 1368653453,
+      "bpp": 0.55354, "mean_img_bpp": 0.5565, "wall_sec": 363.16,
+      "detectors": {
+        "fcos": {"mAP": 0.25466, "AP50": 0.40729, "AP75": 0.26561, "AP_small": 0.11199, "AP_medium": 0.28158, "AP_large": 0.35244},
+        "frcnn_v1": {"mAP": 0.23096, "AP50": 0.39838, "AP75": 0.23422, "AP_small": 0.10251, "AP_medium": 0.25953, "AP_large": 0.31749},
+        "frcnn_v2": {"mAP": 0.29618, "AP50": 0.46354, "AP75": 0.31614, "AP_small": 0.15159, "AP_medium": 0.32048, "AP_large": 0.4282}
+      }
+    },
+    "30": {
+      "q_val": 30, "severity": null, "num_images": 5000, "total_bits": 984630728, "total_pixels": 1368653453,
+      "bpp": 0.71942, "mean_img_bpp": 0.72285, "wall_sec": 363.49,
+      "detectors": {
+        "fcos": {"mAP": 0.31308, "AP50": 0.48496, "AP75": 0.33209, "AP_small": 0.14758, "AP_medium": 0.34459, "AP_large": 0.43172},
+        "frcnn_v1": {"mAP": 0.29375, "AP50": 0.4857, "AP75": 0.30806, "AP_small": 0.13731, "AP_medium": 0.32261, "AP_large": 0.40581},
+        "frcnn_v2": {"mAP": 0.37511, "AP50": 0.56606, "AP75": 0.40351, "AP_small": 0.19572, "AP_medium": 0.40453, "AP_large": 0.53608}
+      }
+    },
+    "40": {
+      "q_val": 40, "severity": null, "num_images": 5000, "total_bits": 1175716544, "total_pixels": 1368653453,
+      "bpp": 0.85903, "mean_img_bpp": 0.86299, "wall_sec": 362.0,
+      "detectors": {
+        "fcos": {"mAP": 0.33769, "AP50": 0.51534, "AP75": 0.35941, "AP_small": 0.1615, "AP_medium": 0.37213, "AP_large": 0.46109},
+        "frcnn_v1": {"mAP": 0.31605, "AP50": 0.51699, "AP75": 0.33675, "AP_small": 0.15366, "AP_medium": 0.34713, "AP_large": 0.43209},
+        "frcnn_v2": {"mAP": 0.40751, "AP50": 0.60384, "AP75": 0.44071, "AP_small": 0.21966, "AP_medium": 0.44127, "AP_large": 0.56932}
+      }
+    },
+    "50": {
+      "q_val": 50, "severity": null, "num_images": 5000, "total_bits": 1366543296, "total_pixels": 1368653453,
+      "bpp": 0.99846, "mean_img_bpp": 1.00234, "wall_sec": 362.92,
+      "detectors": {
+        "fcos": {"mAP": 0.34783, "AP50": 0.5291, "AP75": 0.37001, "AP_small": 0.16861, "AP_medium": 0.38053, "AP_large": 0.47096},
+        "frcnn_v1": {"mAP": 0.32949, "AP50": 0.53338, "AP75": 0.35048, "AP_small": 0.16582, "AP_medium": 0.36354, "AP_large": 0.44893},
+        "frcnn_v2": {"mAP": 0.42118, "AP50": 0.62465, "AP75": 0.45607, "AP_small": 0.23953, "AP_medium": 0.45709, "AP_large": 0.58064}
+      }
+    },
+    "65": {
+      "q_val": 65, "severity": null, "num_images": 5000, "total_bits": 1737150272, "total_pixels": 1368653453,
+      "bpp": 1.26924, "mean_img_bpp": 1.27273, "wall_sec": 362.79,
+      "detectors": {
+        "fcos": {"mAP": 0.36193, "AP50": 0.54691, "AP75": 0.38555, "AP_small": 0.18123, "AP_medium": 0.39695, "AP_large": 0.48881},
+        "frcnn_v1": {"mAP": 0.34375, "AP50": 0.55272, "AP75": 0.36866, "AP_small": 0.17841, "AP_medium": 0.37955, "AP_large": 0.46109},
+        "frcnn_v2": {"mAP": 0.43826, "AP50": 0.64427, "AP75": 0.47833, "AP_small": 0.25762, "AP_medium": 0.47556, "AP_large": 0.5991}
+      }
+    }
+  }
+}

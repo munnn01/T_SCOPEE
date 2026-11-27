@@ -1,0 +1,60 @@
+{
+  "clean_uncompressed": {
+    "deeplabv3_r50": {
+      "mIoU": 77.8257,
+      "pixel_acc": 94.8906,
+      "mean_class_acc": 87.0521,
+      "per_class_iou": {
+        "background": 94.09,
+        "aeroplane": 93.15,
+        "bicycle": 42.89,
+        "bird": 89.33,
+        "boat": 69.58,
+        "bottle": 59.54,
+        "bus": 96.31,
+        "car": 70.78,
+        "cat": 91.71,
+        "chair": 48.97,
+        "cow": 88.88,
+        "diningtable": 58.2,
+        "dog": 88.46,
+        "horse": 86.02,
+        "motorbike": 89.32,
+        "person": 89.75,
+        "pottedplant": 62.17,
+        "sheep": 91.47,
+        "sofa": 58.67,
+        "train": 88.02,
+        "tvmonitor": 77.03
+      }
+    },
+    "pspnet_r50_d8": {
+      "mIoU": 76.798,
+      "pixel_acc": 94.7896,
+      "mean_class_acc": 85.5413,
+      "per_class_iou": {
+        "background": 94.27,
+        "aeroplane": 90.68,
+        "bicycle": 42.81,
+        "bird": 87.28,
+        "boat": 72.0,
+        "bottle": 76.64,
+        "bus": 94.83,
+        "car": 86.69,
+        "cat": 92.52,
+        "chair": 36.79,
+        "cow": 87.68,
+        "diningtable": 56.21,
+        "dog": 85.33,
+        "horse": 85.44,
+        "motorbike": 85.11,
+        "person": 85.27,
+        "pottedplant": 60.47,
+        "sheep": 87.17,
+        "sofa": 49.07,
+        "train": 88.85,
+        "tvmonitor": 67.66
+      }
+    }
+  }
+}

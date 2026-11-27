@@ -1,0 +1,30 @@
+{
+  "cpu_count": 12,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "clean_200img": {
+    "resnet50": {"top1": 74.0, "top5": 90.5},
+    "swin_t": {"top1": 76.5, "top5": 93.0},
+    "vit_b_16": {"top1": 80.0, "top5": 95.5},
+    "resnest50d": {"top1": 76.0, "top5": 92.5}
+  },
+  "bpg_224x224_cal": {
+    "44": {"bpp": 0.2206, "resnet50_top1": 51.0, "proxy_bpp_mean": 0.163, "proxy_pearson_r": 0.9729, "img_per_sec": 70.2},
+    "41": {"bpp": 0.3658, "resnet50_top1": 57.0, "proxy_bpp_mean": 0.258, "proxy_pearson_r": 0.9753, "img_per_sec": 62.5},
+    "37": {"bpp": 0.6574, "resnet50_top1": 66.0, "proxy_bpp_mean": 0.4526, "proxy_pearson_r": 0.9779, "img_per_sec": 56.1},
+    "34": {"bpp": 0.8956, "resnet50_top1": 67.5, "proxy_bpp_mean": 0.6527, "proxy_pearson_r": 0.9857, "img_per_sec": 51.0},
+    "31": {"bpp": 1.1378, "resnet50_top1": 70.0, "proxy_bpp_mean": 0.902, "proxy_pearson_r": 0.9896, "img_per_sec": 44.9},
+    "28": {"bpp": 1.3986, "resnet50_top1": 71.0, "proxy_bpp_mean": 1.2023, "proxy_pearson_r": 0.9936, "img_per_sec": 43.9}
+  },
+  "bpg_mean_img_per_sec": 51.2,
+  "vvc_224x224_faster_cal": {
+    "43": {"bpp": 0.2176, "resnet50_top1": 46.5, "resnest50d_top1": 58.0, "img_per_sec": 78.9},
+    "40": {"bpp": 0.3543, "resnet50_top1": 57.5, "resnest50d_top1": 69.0, "img_per_sec": 68.4},
+    "37": {"bpp": 0.5459, "resnet50_top1": 63.5, "resnest50d_top1": 71.0, "img_per_sec": 63.1},
+    "32": {"bpp": 0.9432, "resnet50_top1": 69.0, "resnest50d_top1": 72.0, "img_per_sec": 55.0},
+    "28": {"bpp": 1.321, "resnet50_top1": 70.5, "resnest50d_top1": 72.0, "img_per_sec": 47.3}
+  },
+  "vvc_mean_img_per_sec": 56.0,
+  "est_minutes_bpg_10k_18sweeps": 58.64,
+  "est_minutes_bpg_50k_18sweeps": 293.22,
+  "est_minutes_vvc_5k_15sweeps": 22.31
+}

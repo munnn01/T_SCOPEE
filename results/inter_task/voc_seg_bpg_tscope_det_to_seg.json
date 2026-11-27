@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T06:46:54.466396+00:00",
+  "task": "semantic_segmentation",
+  "codec": "bpg",
+  "codec_config": {
+    "tool": "bpgenc/bpgdec (Bellard libbpg, x265)",
+    "m_level": 8,
+    "chroma": "420",
+    "bit_depth": 8
+  },
+  "variant": "tscope_det_to_seg",
+  "checkpoint": "/content/ckpts/tscope_det_bpg_ft.pt",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cpu_count": 12,
+    "codec_workers": 12,
+    "precision": "FP32 (TF32 enabled)"
+  },
+  "dataset": {
+    "name": "Pascal VOC 2012 val",
+    "num_images": 1449,
+    "num_classes": 21,
+    "metric": "mIoU (0-100 scale, ignore_index=255)",
+    "protocol_note": "Lu et al. (IEEE TCSVT 2024) did not specify the semantic segmentation dataset in the paper PDF; standard Pascal VOC 2012 val (1,449 images, 21 classes) is evaluated with both DeepLabv3 (Table IV/Fig. 7h) and PSPNet (Fig. 7e legend) sharing identical BPG-compressed images per variant."
+  },
+  "backbones": {
+    "deeplabv3_r50": {
+      "source": "torchvision.models.segmentation.deeplabv3_resnet50(weights=DEFAULT)",
+      "resize_short": 520
+    },
+    "pspnet_r50_d8": {
+      "source": "OpenMMLab MMSegmentation pspnet_r50-d8_512x512_20k_voc12aug (ResNetV1c-50 d8 + PSPHead)",
+      "checkpoint": "/content/inter_task_ckpts/pspnet_r50-d8_512x512_20k_voc12aug.pth",
+      "resize_short": 512
+    }
+  },
+  "qps": [
+    44,
+    41,
+    37,
+    34,
+    31,
+    28
+  ],
+  "clean_uncompressed": {
+    "deeplabv3_r50": {
+      "mIoU": 77.8257,
+      "pixel_acc": 94.8906,
+      "mean_class_acc": 87.0521,
+      "per_class_iou": {
+        "background": 94.09,
+        "aeroplane": 93.15,
+        "bicycle": 42.89,
+        "bird": 89.33,
+        "boat": 69.58,
+        "bottle": 59.54,
+        "bus": 96.31,
+        "car": 70.78,
+        "cat": 91.71,
+        "chair": 48.97,
+        "cow": 88.88,
+        "diningtable": 58.2,
+        "dog": 88.46,
+        "horse": 86.02,
+        "motorbike": 89.32,
+        "person": 89.75,
+        "pottedplant": 62.17,
+        "sheep": 91.47,
+        "sofa": 58.67,
+        "train": 88.02,
+        "tvmonitor": 77.03
+      }
+    },
+    "pspnet_r50_d8": {
+      "mIoU": 76.798,
+      "pixel_acc": 94.7896,
+      "mean_class_acc": 85.5413,
+      "per_class_iou": {
+        "background": 94.27,
+        "aeroplane": 90.68,
+        "bicycle": 42.81,
+        "bird": 87.28,
+        "boat": 72.0,
+        "bottle": 76.64,
+        "bus": 94.83,
+        "car": 86.69,
+        "cat": 92.52,
+        "chair": 36.79,
+        "cow": 87.68,
+        "diningtable": 56.21,
+        "dog": 85.33,
+        "horse": 85.44,
+        "motorbike": 85.11,
+        "person": 85.27,
+        "pottedplant": 60.47,
+        "sheep": 87.17,
+        "sofa": 49.07,
+        "train": 88.85,
+        "tvmonitor": 67.66
+      }
+    }
+  },
+  "per_qp": {
+    "44": {
+      "qp": 44,
+      "bpp": 0.11813,
+      "mean_img_bpp": 0.118685,
+      "total_bytes": 3826212,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 24.6807,
+      "codec_wall_s": 48.8,
+      "eval_wall_s": 38.05,
+      "total_wall_s": 104.37,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.2233,
+        "mean_edit_mse": 0.002125,
+        "preprocess_gpu_time_s": 10.236,
+        "preprocess_ms_per_img": 7.0642,
+        "severity": 0.88,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 56.8788,
+          "pixel_acc": 89.0837,
+          "mean_class_acc": 65.3068,
+          "per_class_iou": {
+            "background": 88.61,
+            "aeroplane": 82.7,
+            "bicycle": 38.38,
+            "bird": 64.35,
+            "boat": 51.15,
+            "bottle": 44.12,
+            "bus": 84.96,
+            "car": 58.17,
+            "cat": 57.38,
+            "chair": 28.0,
+            "cow": 50.91,
+            "diningtable": 47.91,
+            "dog": 46.11,
+            "horse": 56.44,
+            "motorbike": 74.62,
+            "person": 67.84,
+            "pottedplant": 40.22,
+            "sheep": 59.35,
+            "sofa": 14.18,
+            "train": 78.22,
+            "tvmonitor": 60.83
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 52.4926,
+          "pixel_acc": 87.7137,
+          "mean_class_acc": 65.361,
+          "per_class_iou": {
+            "background": 88.27,
+            "aeroplane": 72.35,
+            "bicycle": 36.94,
+            "bird": 59.28,
+            "boat": 49.07,
+            "bottle": 54.01,
+            "bus": 78.23,
+            "car": 70.41,
+            "cat": 52.99,
+            "chair": 23.62,
+            "cow": 43.18,
+            "diningtable": 48.48,
+            "dog": 47.95,
+            "horse": 58.49,
+            "motorbike": 65.57,
+            "person": 59.52,
+            "pottedplant": 30.35,
+            "sheep": 30.99,
+            "sofa": 15.9,
+            "train": 70.37,
+            "tvmonitor": 46.4
+          }
+        }
+      }
+    },
+    "41": {
+      "qp": 41,
+      "bpp": 0.175354,
+      "mean_img_bpp": 0.176032,
+      "total_bytes": 5679700,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 25.6059,
+      "codec_wall_s": 53.73,
+      "eval_wall_s": 37.93,
+      "total_wall_s": 109.01,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.29091,
+        "mean_edit_mse": 0.00177,
+        "preprocess_gpu_time_s": 10.0408,
+        "preprocess_ms_per_img": 6.9294,
+        "severity": 0.76,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 66.0568,
+          "pixel_acc": 91.6122,
+          "mean_class_acc": 74.6558,
+          "per_class_iou": {
+            "background": 90.76,
+            "aeroplane": 85.42,
+            "bicycle": 39.37,
+            "bird": 74.98,
+            "boat": 58.88,
+            "bottle": 51.44,
+            "bus": 92.28,
+            "car": 65.38,
+            "cat": 73.57,
+            "chair": 35.95,
+            "cow": 72.35,
+            "diningtable": 53.39,
+            "dog": 62.43,
+            "horse": 74.29,
+            "motorbike": 83.74,
+            "person": 76.68,
+            "pottedplant": 45.89,
+            "sheep": 78.12,
+            "sofa": 26.79,
+            "train": 83.39,
+            "tvmonitor": 62.09
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 62.6091,
+          "pixel_acc": 90.7505,
+          "mean_class_acc": 73.9533,
+          "per_class_iou": {
+            "background": 90.72,
+            "aeroplane": 79.71,
+            "bicycle": 39.29,
+            "bird": 69.92,
+            "boat": 57.28,
+            "bottle": 64.7,
+            "bus": 84.4,
+            "car": 74.92,
+            "cat": 69.5,
+            "chair": 26.49,
+            "cow": 62.87,
+            "diningtable": 55.04,
+            "dog": 62.04,
+            "horse": 68.31,
+            "motorbike": 77.2,
+            "person": 69.26,
+            "pottedplant": 37.93,
+            "sheep": 62.8,
+            "sofa": 29.45,
+            "train": 79.09,
+            "tvmonitor": 53.85
+          }
+        }
+      }
+    },
+    "37": {
+      "qp": 37,
+      "bpp": 0.321855,
+      "mean_img_bpp": 0.322709,
+      "total_bytes": 10424883,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 27.3375,
+      "codec_wall_s": 64.18,
+      "eval_wall_s": 38.45,
+      "total_wall_s": 119.18,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.43052,
+        "mean_edit_mse": 0.001167,
+        "preprocess_gpu_time_s": 10.0488,
+        "preprocess_ms_per_img": 6.935,
+        "severity": 0.6,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 72.5257,
+          "pixel_acc": 93.5341,
+          "mean_class_acc": 81.3007,
+          "per_class_iou": {
+            "background": 92.73,
+            "aeroplane": 89.99,
+            "bicycle": 41.23,
+            "bird": 79.91,
+            "boat": 63.02,
+            "bottle": 57.04,
+            "bus": 94.27,
+            "car": 67.07,
+            "cat": 85.61,
+            "chair": 41.66,
+            "cow": 83.78,
+            "diningtable": 57.35,
+            "dog": 74.57,
+            "horse": 79.67,
+            "motorbike": 85.09,
+            "person": 84.02,
+            "pottedplant": 54.88,
+            "sheep": 87.86,
+            "sofa": 48.61,
+            "train": 87.51,
+            "tvmonitor": 67.16
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 69.857,
+          "pixel_acc": 92.8143,
+          "mean_class_acc": 79.9902,
+          "per_class_iou": {
+            "background": 92.4,
+            "aeroplane": 83.38,
+            "bicycle": 40.29,
+            "bird": 80.89,
+            "boat": 63.65,
+            "bottle": 70.01,
+            "bus": 88.99,
+            "car": 79.47,
+            "cat": 86.1,
+            "chair": 28.66,
+            "cow": 72.82,
+            "diningtable": 58.59,
+            "dog": 74.34,
+            "horse": 78.81,
+            "motorbike": 80.19,
+            "person": 77.81,
+            "pottedplant": 47.69,
+            "sheep": 81.23,
+            "sofa": 36.19,
+            "train": 82.86,
+            "tvmonitor": 62.63
+          }
+        }
+      }
+    },
+    "34": {
+      "qp": 34,
+      "bpp": 0.52732,
+      "mean_img_bpp": 0.52824,
+      "total_bytes": 17079866,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 29.1325,
+      "codec_wall_s": 75.49,
+      "eval_wall_s": 38.18,
+      "total_wall_s": 130.07,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.55951,
+        "mean_edit_mse": 0.000721,
+        "preprocess_gpu_time_s": 10.0475,
+        "preprocess_ms_per_img": 6.9341,
+        "severity": 0.48,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 74.9118,
+          "pixel_acc": 94.268,
+          "mean_class_acc": 83.9612,
+          "per_class_iou": {
+            "background": 93.53,
+            "aeroplane": 91.17,
+            "bicycle": 41.85,
+            "bird": 84.19,
+            "boat": 67.24,
+            "bottle": 56.39,
+            "bus": 95.27,
+            "car": 69.39,
+            "cat": 88.85,
+            "chair": 45.41,
+            "cow": 83.25,
+            "diningtable": 58.14,
+            "dog": 81.61,
+            "horse": 84.4,
+            "motorbike": 86.21,
+            "person": 86.65,
+            "pottedplant": 56.92,
+            "sheep": 88.87,
+            "sofa": 57.45,
+            "train": 86.12,
+            "tvmonitor": 70.26
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 73.4891,
+          "pixel_acc": 93.8476,
+          "mean_class_acc": 83.2799,
+          "per_class_iou": {
+            "background": 93.26,
+            "aeroplane": 85.66,
+            "bicycle": 41.59,
+            "bird": 83.43,
+            "boat": 66.04,
+            "bottle": 72.02,
+            "bus": 91.99,
+            "car": 82.67,
+            "cat": 88.57,
+            "chair": 34.3,
+            "cow": 83.11,
+            "diningtable": 60.93,
+            "dog": 79.69,
+            "horse": 82.95,
+            "motorbike": 81.13,
+            "person": 81.69,
+            "pottedplant": 55.32,
+            "sheep": 81.65,
+            "sofa": 47.17,
+            "train": 86.96,
+            "tvmonitor": 63.14
+          }
+        }
+      }
+    },
+    "31": {
+      "qp": 31,
+      "bpp": 0.80017,
+      "mean_img_bpp": 0.800669,
+      "total_bytes": 25917473,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 30.8815,
+      "codec_wall_s": 87.91,
+      "eval_wall_s": 38.39,
+      "total_wall_s": 142.28,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.6527,
+        "mean_edit_mse": 0.00046,
+        "preprocess_gpu_time_s": 10.0493,
+        "preprocess_ms_per_img": 6.9353,
+        "severity": 0.36,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 76.5286,
+          "pixel_acc": 94.6388,
+          "mean_class_acc": 85.4078,
+          "per_class_iou": {
+            "background": 93.84,
+            "aeroplane": 92.03,
+            "bicycle": 42.06,
+            "bird": 86.15,
+            "boat": 68.73,
+            "bottle": 57.0,
+            "bus": 95.7,
+            "car": 69.66,
+            "cat": 90.66,
+            "chair": 47.69,
+            "cow": 91.0,
+            "diningtable": 57.27,
+            "dog": 84.43,
+            "horse": 85.57,
+            "motorbike": 86.93,
+            "person": 88.23,
+            "pottedplant": 59.05,
+            "sheep": 90.45,
+            "sofa": 59.26,
+            "train": 87.43,
+            "tvmonitor": 73.97
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 74.8737,
+          "pixel_acc": 94.2168,
+          "mean_class_acc": 84.3337,
+          "per_class_iou": {
+            "background": 93.58,
+            "aeroplane": 87.37,
+            "bicycle": 41.69,
+            "bird": 84.37,
+            "boat": 67.08,
+            "bottle": 74.58,
+            "bus": 91.89,
+            "car": 85.05,
+            "cat": 91.66,
+            "chair": 35.47,
+            "cow": 84.92,
+            "diningtable": 58.43,
+            "dog": 83.49,
+            "horse": 85.3,
+            "motorbike": 82.53,
+            "person": 83.64,
+            "pottedplant": 58.56,
+            "sheep": 86.2,
+            "sofa": 46.16,
+            "train": 85.94,
+            "tvmonitor": 64.46
+          }
+        }
+      }
+    },
+    "28": {
+      "qp": 28,
+      "bpp": 1.164792,
+      "mean_img_bpp": 1.164142,
+      "total_bytes": 37727570,
+      "total_pixels": 259119702,
+      "psnr_vs_orig_db": 32.7359,
+      "codec_wall_s": 101.5,
+      "eval_wall_s": 38.32,
+      "total_wall_s": 156.28,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.72641,
+        "mean_edit_mse": 0.000288,
+        "preprocess_gpu_time_s": 10.0485,
+        "preprocess_ms_per_img": 6.9348,
+        "severity": 0.24,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeplabv3_r50": {
+          "mIoU": 77.5341,
+          "pixel_acc": 94.8686,
+          "mean_class_acc": 86.513,
+          "per_class_iou": {
+            "background": 94.04,
+            "aeroplane": 92.39,
+            "bicycle": 42.66,
+            "bird": 87.22,
+            "boat": 71.25,
+            "bottle": 57.53,
+            "bus": 96.04,
+            "car": 69.25,
+            "cat": 92.15,
+            "chair": 48.14,
+            "cow": 91.04,
+            "diningtable": 58.32,
+            "dog": 87.53,
+            "horse": 86.99,
+            "motorbike": 88.39,
+            "person": 89.29,
+            "pottedplant": 60.14,
+            "sheep": 90.99,
+            "sofa": 60.26,
+            "train": 89.33,
+            "tvmonitor": 75.27
+          }
+        },
+        "pspnet_r50_d8": {
+          "mIoU": 75.6929,
+          "pixel_acc": 94.4751,
+          "mean_class_acc": 84.9028,
+          "per_class_iou": {
+            "background": 93.88,
+            "aeroplane": 87.4,
+            "bicycle": 42.35,
+            "bird": 85.31,
+            "boat": 69.09,
+            "bottle": 75.42,
+            "bus": 93.0,
+            "car": 85.78,
+            "cat": 91.14,
+            "chair": 36.96,
+            "cow": 85.28,
+            "diningtable": 59.7,
+            "dog": 83.48,
+            "horse": 85.84,
+            "motorbike": 83.08,
+            "person": 84.67,
+            "pottedplant": 59.11,
+            "sheep": 87.04,
+            "sofa": 47.11,
+            "train": 87.65,
+            "tvmonitor": 66.26
+          }
+        }
+      }
+    }
+  },
+  "bdbr_vs_anchor": {
+    "deeplabv3_r50": {
+      "bdbr_pchip_pct": -43.18,
+      "bdbr_poly3_pct": -42.54,
+      "bd_metric_pchip": 4.83186,
+      "overlap_metric_lo": 56.8788,
+      "overlap_metric_hi": 77.3202,
+      "n_pts_anchor": 6,
+      "n_pts_test": 6
+    },
+    "pspnet_r50_d8": {
+      "bdbr_pchip_pct": -43.44,
+      "bdbr_poly3_pct": -42.07,
+      "bd_metric_pchip": 5.54572,
+      "overlap_metric_lo": 52.6095,
+      "overlap_metric_hi": 75.6733,
+      "n_pts_anchor": 6,
+      "n_pts_test": 6
+    }
+  },
+  "total_elapsed_s": 761.23
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-27T08:12:02.555445+00:00",
+  "task": "pose_estimation",
+  "codec": "bpg",
+  "codec_config": {
+    "tool": "bpgenc/bpgdec (Bellard libbpg, x265)",
+    "m_level": 8,
+    "chroma": "420",
+    "bit_depth": 8
+  },
+  "variant": "tscope_det_to_pose",
+  "checkpoint": "/content/ckpts/tscope_det_bpg_ft.pt",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cpu_count": 12,
+    "codec_workers": 12,
+    "precision": "FP32 (TF32 enabled)"
+  },
+  "dataset": {
+    "name": "COCO 2017 val Keypoints (person_keypoints_val2017.json)",
+    "num_images": 2346,
+    "num_person_instances": 6352,
+    "metric": "Official pycocotools COCOeval('keypoints') AP (0-1 scale)",
+    "protocol": "Top-down GT person bounding boxes (aspect_ratio=192/256, padding=1.25, affine warp 256x192, flip_test=True)",
+    "protocol_note": "Lu et al. (IEEE TCSVT 2024) did not specify the pose estimation dataset in the paper PDF; standard COCO 2017 val Keypoints (2,346 keypoint-annotated person images, 6,352 person instances) is evaluated."
+  },
+  "backbones": {
+    "deeppose_res50": {
+      "source": "OpenMMLab MMPose deeppose_res50_coco_256x192-f6de6c0e_20210205.pth (SmoothL1 regression, 34-d FC)",
+      "checkpoint": "/content/inter_task_ckpts/deeppose_res50_coco_256x192.pth"
+    },
+    "deeppose_res50_rle": {
+      "source": "OpenMMLab MMPose deeppose_res50_coco_256x192_rle-2ea9bb4a_20220616.pth (RLE regression, 68-d FC)",
+      "checkpoint": "/content/inter_task_ckpts/deeppose_res50_coco_256x192_rle.pth",
+      "rle_offset": 0.0
+    }
+  },
+  "qps": [
+    44,
+    41,
+    37,
+    34,
+    31,
+    28
+  ],
+  "clean_uncompressed": {
+    "deeppose_res50": {
+      "AP": 0.4974,
+      "AP50": 0.80301,
+      "AP75": 0.53806,
+      "AP_medium": 0.48083,
+      "AP_large": 0.53754,
+      "AR": 0.63517
+    },
+    "deeppose_res50_rle": {
+      "AP": 0.71315,
+      "AP50": 0.90501,
+      "AP75": 0.78486,
+      "AP_medium": 0.68422,
+      "AP_large": 0.7607,
+      "AR": 0.74263
+    }
+  },
+  "per_qp": {
+    "44": {
+      "qp": 44,
+      "bpp": 0.117639,
+      "mean_img_bpp": 0.118495,
+      "total_bytes": 9435555,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 24.938,
+      "codec_wall_s": 117.35,
+      "eval_wall_s": 19.86,
+      "total_wall_s": 180.17,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.23545,
+        "mean_edit_mse": 0.001881,
+        "preprocess_gpu_time_s": 23.3362,
+        "preprocess_ms_per_img": 9.9472,
+        "severity": 0.88,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.27352,
+          "AP50": 0.56011,
+          "AP75": 0.23641,
+          "AP_medium": 0.18257,
+          "AP_large": 0.44219,
+          "AR": 0.43465
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.49725,
+          "AP50": 0.74524,
+          "AP75": 0.52969,
+          "AP_medium": 0.36971,
+          "AP_large": 0.67416,
+          "AR": 0.53489
+        }
+      }
+    },
+    "41": {
+      "qp": 41,
+      "bpp": 0.171919,
+      "mean_img_bpp": 0.173035,
+      "total_bytes": 13789209,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 25.8856,
+      "codec_wall_s": 129.55,
+      "eval_wall_s": 17.83,
+      "total_wall_s": 192.22,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.30324,
+        "mean_edit_mse": 0.001569,
+        "preprocess_gpu_time_s": 23.0393,
+        "preprocess_ms_per_img": 9.8207,
+        "severity": 0.76,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.33376,
+          "AP50": 0.64478,
+          "AP75": 0.30911,
+          "AP_medium": 0.2562,
+          "AP_large": 0.47523,
+          "AR": 0.49133
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.56213,
+          "AP50": 0.80889,
+          "AP75": 0.60297,
+          "AP_medium": 0.45949,
+          "AP_large": 0.70478,
+          "AR": 0.59699
+        }
+      }
+    },
+    "37": {
+      "qp": 37,
+      "bpp": 0.30619,
+      "mean_img_bpp": 0.307734,
+      "total_bytes": 24558825,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 27.6191,
+      "codec_wall_s": 153.66,
+      "eval_wall_s": 17.88,
+      "total_wall_s": 211.15,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.44156,
+        "mean_edit_mse": 0.001043,
+        "preprocess_gpu_time_s": 23.036,
+        "preprocess_ms_per_img": 9.8193,
+        "severity": 0.6,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.39924,
+          "AP50": 0.71657,
+          "AP75": 0.39948,
+          "AP_medium": 0.344,
+          "AP_large": 0.50235,
+          "AR": 0.55162
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.62869,
+          "AP50": 0.85237,
+          "AP75": 0.68779,
+          "AP_medium": 0.55377,
+          "AP_large": 0.73395,
+          "AR": 0.66179
+        }
+      }
+    },
+    "34": {
+      "qp": 34,
+      "bpp": 0.488539,
+      "mean_img_bpp": 0.490428,
+      "total_bytes": 39184634,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 29.3406,
+      "codec_wall_s": 180.7,
+      "eval_wall_s": 18.07,
+      "total_wall_s": 239.41,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.5678,
+        "mean_edit_mse": 0.000656,
+        "preprocess_gpu_time_s": 23.03,
+        "preprocess_ms_per_img": 9.8167,
+        "severity": 0.48,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.43999,
+          "AP50": 0.75696,
+          "AP75": 0.4479,
+          "AP_medium": 0.40084,
+          "AP_large": 0.51632,
+          "AR": 0.58695
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.663,
+          "AP50": 0.8721,
+          "AP75": 0.73002,
+          "AP_medium": 0.60769,
+          "AP_large": 0.74472,
+          "AR": 0.69526
+        }
+      }
+    },
+    "31": {
+      "qp": 31,
+      "bpp": 0.733268,
+      "mean_img_bpp": 0.73493,
+      "total_bytes": 58813759,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 30.9614,
+      "codec_wall_s": 209.61,
+      "eval_wall_s": 17.8,
+      "total_wall_s": 266.57,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.65838,
+        "mean_edit_mse": 0.000425,
+        "preprocess_gpu_time_s": 23.021,
+        "preprocess_ms_per_img": 9.8129,
+        "severity": 0.36,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.46198,
+          "AP50": 0.77462,
+          "AP75": 0.48643,
+          "AP_medium": 0.4311,
+          "AP_large": 0.52264,
+          "AR": 0.60557
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.68271,
+          "AP50": 0.89335,
+          "AP75": 0.75141,
+          "AP_medium": 0.64253,
+          "AP_large": 0.74799,
+          "AR": 0.71585
+        }
+      }
+    },
+    "28": {
+      "qp": 28,
+      "bpp": 1.081423,
+      "mean_img_bpp": 1.081911,
+      "total_bytes": 86738469,
+      "total_pixels": 641661858,
+      "psnr_vs_orig_db": 32.7087,
+      "codec_wall_s": 243.63,
+      "eval_wall_s": 18.12,
+      "total_wall_s": 302.29,
+      "preprocess_stats": {
+        "mean_eff_attn": 0.73004,
+        "mean_edit_mse": 0.00027,
+        "preprocess_gpu_time_s": 23.0344,
+        "preprocess_ms_per_img": 9.8186,
+        "severity": 0.24,
+        "family_id": 0
+      },
+      "backbones": {
+        "deeppose_res50": {
+          "AP": 0.47798,
+          "AP50": 0.78819,
+          "AP75": 0.51333,
+          "AP_medium": 0.45295,
+          "AP_large": 0.52738,
+          "AR": 0.6177
+        },
+        "deeppose_res50_rle": {
+          "AP": 0.6966,
+          "AP50": 0.8944,
+          "AP75": 0.77169,
+          "AP_medium": 0.66007,
+          "AP_large": 0.75528,
+          "AR": 0.72805
+        }
+      }
+    }
+  },
+  "bdbr_vs_anchor": {
+    "deeppose_res50": {
+      "bdbr_pchip_pct": -27.96,
+      "bdbr_poly3_pct": -27.95,
+      "bd_metric_pchip": 0.02939,
+      "overlap_metric_lo": 0.2871,
+      "overlap_metric_hi": 0.47798,
+      "n_pts_anchor": 6,
+      "n_pts_test": 6
+    },
+    "deeppose_res50_rle": {
+      "bdbr_pchip_pct": -27.47,
+      "bdbr_poly3_pct": -27.68,
+      "bd_metric_pchip": 0.02741,
+      "overlap_metric_lo": 0.51522,
+      "overlap_metric_hi": 0.6966,
+      "n_pts_anchor": 6,
+      "n_pts_test": 6
+    }
+  },
+  "total_elapsed_s": 1391.83
+}

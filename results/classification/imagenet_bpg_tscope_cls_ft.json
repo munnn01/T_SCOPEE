@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-11-26T17:47:25.802691+00:00",
+  "codec": "bpg",
+  "codec_config": {
+    "tool": "bpgenc/bpgdec (Bellard libbpg)",
+    "chroma": "420",
+    "bit_depth": 8
+  },
+  "variant": "tscope_cls_ft",
+  "checkpoint": "/content/tscope_cls/ckpts/tscope_cls_bpg_ft.pt",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cpu_count": 12,
+    "codec_workers": 12
+  },
+  "dataset": {
+    "manifest_source": "hf:benjamin-paine/imagenet-1k-256x256:validation",
+    "num_images": 10000,
+    "num_classes": 1000,
+    "num_per_class_requested": 10,
+    "seed": 42,
+    "sampling_method": "deterministic_class_stratified_10_per_class_1000_classes_seed42",
+    "preprocessing": "Resize(256, bilinear) + CenterCrop(224) before codec",
+    "image_shape": [224, 224, 3]
+  },
+  "qps": [44, 41, 37, 34, 31, 28],
+  "backbones": ["resnet50", "swin_t", "vit_b_16"],
+  "clean_uncompressed": {
+    "resnet50": {"top1_acc": 73.5, "top5_acc": 91.38, "correct1": 7350, "correct5": 9138},
+    "swin_t": {"top1_acc": 74.82, "top5_acc": 92.72, "correct1": 7482, "correct5": 9272},
+    "vit_b_16": {"top1_acc": 79.28, "top5_acc": 94.48, "correct1": 7928, "correct5": 9448}
+  },
+  "per_qp": {
+    "44": {
+      "qp": 44, "bpp": 0.161005, "bpp_std": 0.071024, "bpp_median": 0.150191,
+      "total_bytes": 10098258, "total_pixels": 501760000, "psnr_vs_orig_db": 25.1798,
+      "codec_wall_s": 123.08, "eval_wall_s": 41.77, "total_wall_s": 210.54,
+      "preprocess_stats": {"mean_eff_attn": 0.52573, "mean_edit_mse": 0.000937, "preprocess_gpu_time_s": 18.0753, "preprocess_ms_per_img": 1.8075, "severity": 0.88, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 51.46, "top5_acc": 75.17, "correct1": 5146, "correct5": 7517},
+        "swin_t": {"top1_acc": 53.3, "top5_acc": 76.39, "correct1": 5330, "correct5": 7639},
+        "vit_b_16": {"top1_acc": 60.16, "top5_acc": 81.98, "correct1": 6016, "correct5": 8198}
+      }
+    },
+    "41": {
+      "qp": 41, "bpp": 0.256922, "bpp_std": 0.131087, "bpp_median": 0.231186,
+      "total_bytes": 16114157, "total_pixels": 501760000, "psnr_vs_orig_db": 26.7945,
+      "codec_wall_s": 138.76, "eval_wall_s": 41.84, "total_wall_s": 226.13,
+      "preprocess_stats": {"mean_eff_attn": 0.67359, "mean_edit_mse": 0.000555, "preprocess_gpu_time_s": 18.0762, "preprocess_ms_per_img": 1.8076, "severity": 0.76, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 59.57, "top5_acc": 81.83, "correct1": 5957, "correct5": 8183},
+        "swin_t": {"top1_acc": 61.24, "top5_acc": 82.44, "correct1": 6124, "correct5": 8244},
+        "vit_b_16": {"top1_acc": 67.4, "top5_acc": 87.92, "correct1": 6740, "correct5": 8792}
+      }
+    },
+    "37": {
+      "qp": 37, "bpp": 0.522832, "bpp_std": 0.305512, "bpp_median": 0.452408,
+      "total_bytes": 32791992, "total_pixels": 501760000, "psnr_vs_orig_db": 29.9381,
+      "codec_wall_s": 166.58, "eval_wall_s": 41.73, "total_wall_s": 254.02,
+      "preprocess_stats": {"mean_eff_attn": 0.81648, "mean_edit_mse": 0.000268, "preprocess_gpu_time_s": 18.0758, "preprocess_ms_per_img": 1.8076, "severity": 0.6, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 67.22, "top5_acc": 87.66, "correct1": 6722, "correct5": 8766},
+        "swin_t": {"top1_acc": 68.26, "top5_acc": 88.18, "correct1": 6826, "correct5": 8818},
+        "vit_b_16": {"top1_acc": 74.6, "top5_acc": 92.12, "correct1": 7460, "correct5": 9212}
+      }
+    },
+    "34": {
+      "qp": 34, "bpp": 0.803042, "bpp_std": 0.430896, "bpp_median": 0.719388,
+      "total_bytes": 50366779, "total_pixels": 501760000, "psnr_vs_orig_db": 32.9548,
+      "codec_wall_s": 188.34, "eval_wall_s": 41.79, "total_wall_s": 276.15,
+      "preprocess_stats": {"mean_eff_attn": 0.88987, "mean_edit_mse": 0.000151, "preprocess_gpu_time_s": 18.0742, "preprocess_ms_per_img": 1.8074, "severity": 0.48, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 70.79, "top5_acc": 89.92, "correct1": 7079, "correct5": 8992},
+        "swin_t": {"top1_acc": 72.42, "top5_acc": 91.11, "correct1": 7242, "correct5": 9111},
+        "vit_b_16": {"top1_acc": 77.36, "top5_acc": 93.52, "correct1": 7736, "correct5": 9352}
+      }
+    },
+    "31": {
+      "qp": 31, "bpp": 1.05753, "bpp_std": 0.510399, "bpp_median": 0.979512,
+      "total_bytes": 66328257, "total_pixels": 501760000, "psnr_vs_orig_db": 35.3952,
+      "codec_wall_s": 205.98, "eval_wall_s": 41.8, "total_wall_s": 293.58,
+      "preprocess_stats": {"mean_eff_attn": 0.9246, "mean_edit_mse": 9.7e-05, "preprocess_gpu_time_s": 18.0747, "preprocess_ms_per_img": 1.8075, "severity": 0.36, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 72.16, "top5_acc": 90.77, "correct1": 7216, "correct5": 9077},
+        "swin_t": {"top1_acc": 73.64, "top5_acc": 92.12, "correct1": 7364, "correct5": 9212},
+        "vit_b_16": {"top1_acc": 78.37, "top5_acc": 94.12, "correct1": 7837, "correct5": 9412}
+      }
+    },
+    "28": {
+      "qp": 28, "bpp": 1.325842, "bpp_std": 0.575948, "bpp_median": 1.254544,
+      "total_bytes": 83156836, "total_pixels": 501760000, "psnr_vs_orig_db": 37.8871,
+      "codec_wall_s": 223.41, "eval_wall_s": 41.83, "total_wall_s": 310.92,
+      "preprocess_stats": {"mean_eff_attn": 0.94684, "mean_edit_mse": 6.2e-05, "preprocess_gpu_time_s": 18.0768, "preprocess_ms_per_img": 1.8077, "severity": 0.24, "family_id": 0},
+      "backbones": {
+        "resnet50": {"top1_acc": 72.81, "top5_acc": 90.98, "correct1": 7281, "correct5": 9098},
+        "swin_t": {"top1_acc": 74.76, "top5_acc": 92.56, "correct1": 7476, "correct5": 9256},
+        "vit_b_16": {"top1_acc": 78.64, "top5_acc": 94.3, "correct1": 7864, "correct5": 9430}
+      }
+    }
+  },
+  "total_elapsed_s": 1571.35
+}

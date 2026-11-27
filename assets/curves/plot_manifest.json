@@ -1,0 +1,277 @@
+{
+  "reference_json": "data/lu2024_reference.json",
+  "results_dir": "results",
+  "output_dir": "assets/curves",
+  "dpi": 300,
+  "figures": {
+    "coco_bpg_detection.png": {
+      "fcos": {
+        "lu2024_paper_bdbr_pct": -20.2,
+        "tscope_zs_bdbr_pchip_pct": -1.89,
+        "tscope_ft_bdbr_pchip_pct": -33.1
+      },
+      "frcnn_v1": {
+        "lu2024_paper_bdbr_pct": -18.2,
+        "tscope_zs_bdbr_pchip_pct": -2.21,
+        "tscope_ft_bdbr_pchip_pct": -31.65,
+        "frcnn_v2_zs_bdbr_pchip_pct": -5.03,
+        "frcnn_v2_ft_bdbr_pchip_pct": -31.34
+      },
+      "retinanet_v1": {
+        "lu2024_paper_bdbr_pct": -17.3,
+        "tscope_zs_bdbr_pchip_pct": -2.98,
+        "tscope_ft_bdbr_pchip_pct": -32.24
+      }
+    },
+    "coco_jpeg_detection.png": {
+      "fcos": {
+        "lu2024_paper_bdbr_pct": -8.5,
+        "tscope_zs_bdbr_pchip_pct": -3.54,
+        "tscope_ft_bdbr_pchip_pct": -13.78
+      },
+      "frcnn_v1": {
+        "lu2024_paper_bdbr_pct": -10.0,
+        "tscope_zs_bdbr_pchip_pct": -3.9,
+        "tscope_ft_bdbr_pchip_pct": -12.76,
+        "frcnn_v2_zs_bdbr_pchip_pct": -5.39,
+        "frcnn_v2_ft_bdbr_pchip_pct": -14.96
+      }
+    },
+    "imagenet_bpg_classification.png": {
+      "resnet50": {
+        "lu2024_paper_bdbr_pct": -22.5,
+        "tscope_zs_bdbr_pchip_pct": 6.49,
+        "tscope_ft_bdbr_pchip_pct": -19.53
+      },
+      "swin_t": {
+        "lu2024_paper_bdbr_pct": -19.6,
+        "tscope_zs_bdbr_pchip_pct": -0.99,
+        "tscope_ft_bdbr_pchip_pct": -22.48
+      },
+      "vit_b_16": {
+        "lu2024_paper_bdbr_pct": -16.2,
+        "tscope_zs_bdbr_pchip_pct": 1.38,
+        "tscope_ft_bdbr_pchip_pct": -16.99
+      }
+    },
+    "imagenet_vvc_classification.png": {
+      "resnet50": {
+        "lu2024_paper_bdbr_pct": -15.6,
+        "tscope_zs_bdbr_pchip_pct": 4.76,
+        "tscope_ft_bdbr_pchip_pct": -17.06
+      },
+      "resnest50d": {
+        "lu2024_paper_bdbr_pct": -12.9,
+        "tscope_zs_bdbr_pchip_pct": -0.84,
+        "tscope_ft_bdbr_pchip_pct": -13.02
+      }
+    },
+    "inter_task_transfer.png": {
+      "det_to_cls_resnet50": {
+        "lu2024_paper_bdbr_pct": -21.7,
+        "tscope_zs_bdbr_pchip_pct": 6.49,
+        "tscope_transfer_bdbr_pchip_pct": -25.4
+      },
+      "det_to_seg": {
+        "lu2024_paper_bdbr_pct": -12.3,
+        "pspnet_zs_bdbr_pchip_pct": -5.95,
+        "pspnet_transfer_bdbr_pchip_pct": -43.44,
+        "deeplabv3_transfer_bdbr_pchip_pct": -43.18
+      },
+      "det_to_pose": {
+        "lu2024_paper_bdbr_pct": -25.6,
+        "tscope_zs_bdbr_pchip_pct": -11.05,
+        "tscope_transfer_bdbr_pchip_pct": -27.96,
+        "tscope_rle_transfer_bdbr_pchip_pct": -27.47
+      },
+      "cls_to_det_fcos": {
+        "lu2024_paper_bdbr_pct": -13.9,
+        "tscope_zs_bdbr_pchip_pct": -1.89,
+        "tscope_transfer_bdbr_pchip_pct": -15.77
+      },
+      "cls_to_seg": {
+        "lu2024_paper_bdbr_pct": -12.6,
+        "deeplabv3_zs_bdbr_pchip_pct": -3.78,
+        "deeplabv3_transfer_bdbr_pchip_pct": -25.72,
+        "pspnet_transfer_bdbr_pchip_pct": -24.4
+      },
+      "cls_to_pose": {
+        "lu2024_paper_bdbr_pct": -14.4,
+        "tscope_zs_bdbr_pchip_pct": -11.05,
+        "tscope_transfer_bdbr_pchip_pct": -12.94,
+        "tscope_rle_transfer_bdbr_pchip_pct": -14.0
+      }
+    },
+    "kodak_hvs_comparison.png": {
+      "lu2024_hvs_bdbr_pct": {
+        "lpips_pct": 8.5,
+        "ms_ssim_pct": 8.8,
+        "fsim_pct": 7.3
+      },
+      "metrics": {
+        "ms_ssim": {
+          "tscope_zeroshot_bdbr_pchip_pct": 36.8,
+          "tscope_det_ft_bdbr_pchip_pct": 0.85
+        },
+        "lpips_vgg": {
+          "tscope_zeroshot_bdbr_pchip_pct": 23.38,
+          "tscope_det_ft_bdbr_pchip_pct": -9.84
+        },
+        "psnr_db": {
+          "tscope_zeroshot_bdbr_pchip_pct": 74.1,
+          "tscope_det_ft_bdbr_pchip_pct": 47.42
+        }
+      }
+    },
+    "master_bdbr_summary.png": {
+      "num_benchmarks": 20,
+      "series_plotted": [
+        "Lu et al. (2024) NPP / Trans. [PDF, 9.42M]",
+        "T-SCOPE Zero-Shot (v3, 6.11M)",
+        "T-SCOPE Fine-Tuned / Transfer (6.11M)"
+      ]
+    }
+  },
+  "bdbr_summary": [
+    {
+      "group": "Detection (BPG)",
+      "label": "COCO BPG \u2014 FCOS",
+      "lu2024_bdbr_pct": -20.2,
+      "tscope_zs_bdbr_pct": -1.89,
+      "tscope_ft_bdbr_pct": -33.1
+    },
+    {
+      "group": "Detection (BPG)",
+      "label": "COCO BPG \u2014 Faster R-CNN (v1)",
+      "lu2024_bdbr_pct": -18.2,
+      "tscope_zs_bdbr_pct": -2.21,
+      "tscope_ft_bdbr_pct": -31.65
+    },
+    {
+      "group": "Detection (BPG)",
+      "label": "COCO BPG \u2014 Faster R-CNN (v2)",
+      "lu2024_bdbr_pct": -18.2,
+      "tscope_zs_bdbr_pct": -5.03,
+      "tscope_ft_bdbr_pct": -31.34
+    },
+    {
+      "group": "Detection (BPG)",
+      "label": "COCO BPG \u2014 RetinaNet (v1)",
+      "lu2024_bdbr_pct": -17.3,
+      "tscope_zs_bdbr_pct": -2.98,
+      "tscope_ft_bdbr_pct": -32.24
+    },
+    {
+      "group": "Detection (JPEG)",
+      "label": "COCO JPEG \u2014 FCOS",
+      "lu2024_bdbr_pct": -8.5,
+      "tscope_zs_bdbr_pct": -3.54,
+      "tscope_ft_bdbr_pct": -13.78
+    },
+    {
+      "group": "Detection (JPEG)",
+      "label": "COCO JPEG \u2014 Faster R-CNN (v1)",
+      "lu2024_bdbr_pct": -10.0,
+      "tscope_zs_bdbr_pct": -3.9,
+      "tscope_ft_bdbr_pct": -12.76
+    },
+    {
+      "group": "Detection (JPEG)",
+      "label": "COCO JPEG \u2014 Faster R-CNN (v2)",
+      "lu2024_bdbr_pct": -10.0,
+      "tscope_zs_bdbr_pct": -5.39,
+      "tscope_ft_bdbr_pct": -14.96
+    },
+    {
+      "group": "Classification (BPG)",
+      "label": "ImageNet BPG \u2014 ResNet50",
+      "lu2024_bdbr_pct": -22.5,
+      "tscope_zs_bdbr_pct": 6.49,
+      "tscope_ft_bdbr_pct": -19.53
+    },
+    {
+      "group": "Classification (BPG)",
+      "label": "ImageNet BPG \u2014 Swin-T",
+      "lu2024_bdbr_pct": -19.6,
+      "tscope_zs_bdbr_pct": -0.99,
+      "tscope_ft_bdbr_pct": -22.48
+    },
+    {
+      "group": "Classification (BPG)",
+      "label": "ImageNet BPG \u2014 ViT-B/16",
+      "lu2024_bdbr_pct": -16.2,
+      "tscope_zs_bdbr_pct": 1.38,
+      "tscope_ft_bdbr_pct": -16.99
+    },
+    {
+      "group": "Classification (VVC)",
+      "label": "ImageNet VVC \u2014 ResNet50",
+      "lu2024_bdbr_pct": -15.6,
+      "tscope_zs_bdbr_pct": 4.76,
+      "tscope_ft_bdbr_pct": -17.06
+    },
+    {
+      "group": "Classification (VVC)",
+      "label": "ImageNet VVC \u2014 ResNeSt50",
+      "lu2024_bdbr_pct": -12.9,
+      "tscope_zs_bdbr_pct": -0.84,
+      "tscope_ft_bdbr_pct": -13.02
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Det\u2192Cls (ResNet50)",
+      "lu2024_bdbr_pct": -21.7,
+      "tscope_zs_bdbr_pct": 6.49,
+      "tscope_ft_bdbr_pct": -25.4
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Det\u2192Seg (PSPNet)",
+      "lu2024_bdbr_pct": -12.3,
+      "tscope_zs_bdbr_pct": -5.95,
+      "tscope_ft_bdbr_pct": -43.44
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Det\u2192Seg (DeepLabv3)",
+      "lu2024_bdbr_pct": -12.3,
+      "tscope_zs_bdbr_pct": -3.78,
+      "tscope_ft_bdbr_pct": -43.18
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Det\u2192Pose (DeepPose-R50)",
+      "lu2024_bdbr_pct": -25.6,
+      "tscope_zs_bdbr_pct": -11.05,
+      "tscope_ft_bdbr_pct": -27.96
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Cls\u2192Det (FCOS)",
+      "lu2024_bdbr_pct": -13.9,
+      "tscope_zs_bdbr_pct": -1.89,
+      "tscope_ft_bdbr_pct": -15.77
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Cls\u2192Seg (DeepLabv3)",
+      "lu2024_bdbr_pct": -12.6,
+      "tscope_zs_bdbr_pct": -3.78,
+      "tscope_ft_bdbr_pct": -25.72
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Cls\u2192Seg (PSPNet)",
+      "lu2024_bdbr_pct": -12.6,
+      "tscope_zs_bdbr_pct": -5.95,
+      "tscope_ft_bdbr_pct": -24.4
+    },
+    {
+      "group": "Inter-Task (BPG)",
+      "label": "Inter-Task BPG \u2014 Cls\u2192Pose (DeepPose-R50)",
+      "lu2024_bdbr_pct": -14.4,
+      "tscope_zs_bdbr_pct": -11.05,
+      "tscope_ft_bdbr_pct": -12.94
+    }
+  ]
+}

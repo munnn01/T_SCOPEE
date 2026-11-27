@@ -1,0 +1,25 @@
+{
+  "dataset": "COCO 2017 val",
+  "num_images": 5000,
+  "codec": "bpg",
+  "bpg_m_level": 8,
+  "variant": "tscope_cls_transfer",
+  "ckpt": "/content/tscope_cls/ckpts/tscope_cls_bpg_ft.pt",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "q_values": [44, 41, 37, 34, 31, 28],
+  "detectors": {"fcos": "FCOS (ResNet50-FPN)"},
+  "per_q": {
+    "44": {"q_val": 44, "severity": 0.88, "num_images": 5000, "total_bits": 166057752, "total_pixels": 1368653453, "bpp": 0.12133, "mean_img_bpp": 0.12232, "wall_sec": 375.43, "detectors": {"fcos": {"mAP": 0.19618, "AP50": 0.31872, "AP75": 0.20273, "AP_small": 0.07995, "AP_medium": 0.20817, "AP_large": 0.30819}}},
+    "41": {"q_val": 41, "severity": 0.76, "num_images": 5000, "total_bits": 276566704, "total_pixels": 1368653453, "bpp": 0.20207, "mean_img_bpp": 0.20335, "wall_sec": 411.31, "detectors": {"fcos": {"mAP": 0.25421, "AP50": 0.40553, "AP75": 0.26714, "AP_small": 0.11252, "AP_medium": 0.27578, "AP_large": 0.37828}}},
+    "37": {"q_val": 37, "severity": 0.6, "num_images": 5000, "total_bits": 548275912, "total_pixels": 1368653453, "bpp": 0.4006, "mean_img_bpp": 0.40237, "wall_sec": 479.22, "detectors": {"fcos": {"mAP": 0.31674, "AP50": 0.48904, "AP75": 0.33305, "AP_small": 0.15865, "AP_medium": 0.34467, "AP_large": 0.43744}}},
+    "34": {"q_val": 34, "severity": 0.48, "num_images": 5000, "total_bits": 869459848, "total_pixels": 1368653453, "bpp": 0.63527, "mean_img_bpp": 0.63741, "wall_sec": 545.0, "detectors": {"fcos": {"mAP": 0.34895, "AP50": 0.53065, "AP75": 0.37121, "AP_small": 0.18536, "AP_medium": 0.37835, "AP_large": 0.46846}}},
+    "31": {"q_val": 31, "severity": 0.36, "num_images": 5000, "total_bits": 1257008344, "total_pixels": 1368653453, "bpp": 0.91843, "mean_img_bpp": 0.91991, "wall_sec": 605.94, "detectors": {"fcos": {"mAP": 0.36566, "AP50": 0.55254, "AP75": 0.38989, "AP_small": 0.19338, "AP_medium": 0.39978, "AP_large": 0.48189}}},
+    "28": {"q_val": 28, "severity": 0.24, "num_images": 5000, "total_bits": 1756882728, "total_pixels": 1368653453, "bpp": 1.28366, "mean_img_bpp": 1.28383, "wall_sec": 673.36, "detectors": {"fcos": {"mAP": 0.37617, "AP50": 0.56471, "AP75": 0.4022, "AP_small": 0.20457, "AP_medium": 0.41117, "AP_large": 0.49114}}}
+  },
+  "bdbr_vs_anchor": {
+    "fcos": {
+      "mAP": {"bdbr_pchip_pct": -15.77, "bdbr_poly3_pct": -16.0, "bd_metric_pchip": 0.01234, "overlap_metric_lo": 0.21003, "overlap_metric_hi": 0.37542, "n_pts_anchor": 6, "n_pts_test": 6},
+      "AP50": {"bdbr_pchip_pct": -15.26, "bdbr_poly3_pct": -15.35, "bd_metric_pchip": 0.01585, "overlap_metric_lo": 0.34148, "overlap_metric_hi": 0.56471, "n_pts_anchor": 6, "n_pts_test": 6}
+    }
+  }
+}
