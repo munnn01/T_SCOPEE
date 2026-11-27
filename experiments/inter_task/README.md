@@ -9,8 +9,8 @@ Reproducible scripts for comparing **T-SCOPE** (6.11M-param `TemporalSCOPE`) aga
   - `DeepLabv3-ResNet50` (`torchvision.models.segmentation.deeplabv3_resnet50(weights=DEFAULT)`, clean VOC val mIoU = 77.826%)
   - `PSPNet-ResNet50-d8` (OpenMMLab MMSegmentation `pspnet_r50-d8_512x512_20k_voc12aug_20200617_101958-ed5dfbd9.pth`, strict pure-PyTorch `ResNetV1c-50 d8 + PSPHead`, clean VOC val mIoU = 76.798%)
 - `eval_coco_pose.py`: Pose Estimation evaluation on COCO 2017 val Keypoints (2,346 person-keypoint images, 6,352 person instances, official `pycocotools.cocoeval.COCOeval(..., 'keypoints')` AP 0–1) across all 4 variants sharing identical BPG-compressed images across:
-  - `DeepPose-ResNet50` (OpenMMLab MMPose `deeppose_res50_coco_256x192-f6de6c0e_20210205.pth`, SmoothL1 34-d FC head, clean AP = 0.4974)
-  - `DeepPose-ResNet50-RLE` (OpenMMLab MMPose `deeppose_res50_coco_256x192_rle-2ea9bb4a_20220616.pth`, RLE 68-d FC head, clean AP = 0.7131)
+  - `DeepPose-ResNet50` (OpenMMLab MMPose `deeppose_res50_coco_256x192-f6de6c0e_20210205.pth`, SmoothL1 34-d FC head, clean AP = 0.49740)
+  - `DeepPose-ResNet50-RLE` (OpenMMLab MMPose `deeppose_res50_coco_256x192_rle-2ea9bb4a_20220616.pth`, RLE 68-d FC head, clean AP = 0.71315)
 - `aggregate_inter_task.py`: Aggregates all raw per-variant JSONs (plus classification's identical BPG anchor/zeroshot/cls_ft JSONs) into unified `inter_task_summary.json`.
 
 ## Transparent Dataset Notes

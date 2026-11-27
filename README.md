@@ -163,19 +163,19 @@ python scripts/plot_comparison_curves.py --dpi 300
 # 4. Reproduce Object Detection (COCO 2017 val 5k, BPG & JPEG), Kodak HVS & Complexity
 python experiments/detection/setup_env_and_data.py
 python experiments/detection/train_tscope_det_bpg.py --coco_root /path/to/coco2017 --init_ckpt checkpoints/tscope_zeroshot.pt --out_ckpt checkpoints/tscope_det_bpg_ft.pt
-python experiments/detection/eval_coco_detection.py --coco_root /path/to/coco2017 --codec bpg --variant tscope_det_ft --ckpt checkpoints/tscope_det_bpg_ft.pt
-python experiments/detection/eval_kodak_and_complexity.py --kodak_dir /path/to/kodak --zeroshot_ckpt checkpoints/tscope_zeroshot.pt --ft_ckpt checkpoints/tscope_det_bpg_ft.pt
+python experiments/detection/eval_coco_detection.py --coco_root /path/to/coco2017 --codec bpg --variant tscope_det_ft --ckpt checkpoints/tscope_det_bpg_ft.pt --output_json results/detection/coco_bpg_tscope_det_ft.json
+python experiments/detection/eval_kodak_and_complexity.py --kodak_root /path/to/kodak --zs_ckpt checkpoints/tscope_zeroshot.pt --ft_ckpt checkpoints/tscope_det_bpg_ft.pt --output_json results/detection/kodak_hvs_and_complexity.json
 
 # 5. Reproduce Image Classification (ImageNet-1k BPG 10k & VVC 5k)
 python experiments/classification/setup_and_prepare.py
 python experiments/classification/train_tscope_cls.py --init_ckpt checkpoints/tscope_zeroshot.pt --output_ckpt checkpoints/tscope_cls_bpg_ft.pt
-python experiments/classification/eval_classification.py --codec bpg --variant tscope_cls_ft --ckpt checkpoints/tscope_cls_bpg_ft.pt
-python experiments/classification/aggregate_results.py
+python experiments/classification/eval_classification.py --codec bpg --variant tscope_cls_ft --ckpt checkpoints/tscope_cls_bpg_ft.pt --qps 44 41 37 34 31 28 --backbones resnet50 swin_t vit_b_16 --output_json results/classification/imagenet_bpg_tscope_cls_ft.json
+python experiments/classification/aggregate_results.py --results_dir results/classification --out_summary results/classification/imagenet_classification_summary.json
 
 # 6. Reproduce Inter-Task Zero-Shot Transfer (Table IV / Fig. 7d-i)
-python experiments/inter_task/eval_det_to_cls.py --ckpt checkpoints/tscope_det_bpg_ft.pt
-python experiments/inter_task/eval_voc_seg.py --det_ckpt checkpoints/tscope_det_bpg_ft.pt --cls_ckpt checkpoints/tscope_cls_bpg_ft.pt --zs_ckpt checkpoints/tscope_zeroshot.pt
-python experiments/inter_task/eval_coco_pose.py --det_ckpt checkpoints/tscope_det_bpg_ft.pt --cls_ckpt checkpoints/tscope_cls_bpg_ft.pt --zs_ckpt checkpoints/tscope_zeroshot.pt
+python experiments/inter_task/eval_det_to_cls.py --ckpt checkpoints/tscope_det_bpg_ft.pt --anchor_json results/classification/imagenet_bpg_anchor.json --output_json results/inter_task/det_to_cls_imagenet_bpg.json
+python experiments/inter_task/eval_voc_seg.py --voc_root /path/to/VOC2012 --variant tscope_det_to_seg --ckpt checkpoints/tscope_det_bpg_ft.pt --anchor_json results/inter_task/voc_seg_bpg_anchor.json --output_json results/inter_task/voc_seg_bpg_tscope_det_to_seg.json
+python experiments/inter_task/eval_coco_pose.py --coco_root /path/to/coco2017 --variant tscope_det_to_pose --ckpt checkpoints/tscope_det_bpg_ft.pt --anchor_json results/inter_task/coco_pose_bpg_anchor.json --output_json results/inter_task/coco_pose_bpg_tscope_det_to_pose.json
 python experiments/inter_task/aggregate_inter_task.py --results_dir results/inter_task --cls_results_dir results/classification
 ```
 
